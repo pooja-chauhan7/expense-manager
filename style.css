@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+background-color: #f5f5f5;
+font-family: Arial, sans-serif;
+}
+
+.container {
+width: 500px auto;
+margin: 40px auto;
+padding: 25px;
+background-color: rgb(236, 236, 238);
+border-radius: 12px;
+text-align: center;
+}
+
+h1 {
+margin-bottom: 25px;
+}
+
+h2 {
+margin-bottom: 15px;
+}
+
+.form-group {
+margin-bottom: 15px;
+}
+
+label {
+margin-right: 8px;
+}
+
+#transection,
+#category {
+padding: 10px;
+border: 1px solid #1f12d4;
+border-radius: 8px;
+outline: none;
+}
+
+#amount {
+width: 250px;
+padding: 10px;
+border: 1px solid #db0a0a;
+border-radius: 8px;
+outline: none;
+}
+
+#date {
+padding: 10px;
+border: 1px solid #db0a0a;
+border-radius: 8px;
+outline: none;
+cursor: pointer;
+}
+
+#add-transection {
+padding: 10px 18px;
+margin-bottom: 25px;
+border: none;
+border-radius: 8px;
+background-color: #333;
+color: white;
+cursor: pointer;
+}
+
+#add-transection:hover {
+opacity: 0.8;
+}
+
+.filters {
+display: flex;
+justify-content: space-between;
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.filters select,
+.filters input {
+margin-top: 8px;
+padding: 8px;
+border-radius: 8px;
+border: 1px solid #aaa;
+}
+
+#chart {
+margin-bottom: 30px;
+text-align: left;
+}
+
+.chart-row {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 12px;
+}
+
+.chart-row > span {
+width: 80px;
+}
+
+.bar-container {
+flex: 1;
+height: 30px;
+background-color: #ddd;
+border-radius: 6px;
+overflow: hidden;
+}
+
+.bar {
+height: 100%;
+width: 0%;
+padding: 6px;
+background-color: lightblue;
+white-space: nowrap;
+transition: width 0.3s ease;
+}
+
+#list {
+list-style: none;
+padding: 0;
+}
+
+#list li {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 12px;
+margin-bottom: 10px;
+border: 1px solid #ddd;
+border-radius: 10px;
+background-color: white;
+}
+
+#list li button {
+padding: 6px 10px;
+border: none;
+border-radius: 6px;
+background-color: #333;
+color: white;
+cursor: pointer;
+}
+
+#summary {
+margin-top: 20px;
+padding: 15px;
+background-color: white;
+border-radius: 10px;
+}
+
+#summary p {
+margin: 8px 0;
+}
