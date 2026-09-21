@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -11,7 +10,6 @@
 
 <body>
 
-```
 <div class="container">
 
     <h1>Expense Manager</h1>
@@ -30,11 +28,7 @@
 
     <div class="form-group">
         <label for="category">Category</label>
-        <select id="category">
-            <option value="Transport">Transport</option>
-            <option value="Fun">Fun</option>
-            <option value="Food">Food</option>
-        </select>
+        <select id="category"></select>
     </div>
 
     <div class="form-group">
@@ -54,9 +48,12 @@
 
             <select id="filter-category">
                 <option value="All">All</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Other">Other</option>
+                <option value="Food">Food</option>
                 <option value="Transport">Transport</option>
                 <option value="Fun">Fun</option>
-                <option value="Food">Food</option>
             </select>
         </div>
 
@@ -72,26 +69,29 @@
 
     <div id="chart">
 
-        <h2>Spending by Category</h2>
+        <h2 id="chart-title">Income by Category</h2>
 
         <div class="chart-row">
-            <span>Food</span>
+            <span id="bar-label-1">Salary</span>
+
             <div class="bar-container">
-                <div id="food-bar" class="bar">0</div>
+                <div id="bar-1" class="bar">0</div>
             </div>
         </div>
 
         <div class="chart-row">
-            <span>Transport</span>
+            <span id="bar-label-2">Freelance</span>
+
             <div class="bar-container">
-                <div id="transport-bar" class="bar">0</div>
+                <div id="bar-2" class="bar">0</div>
             </div>
         </div>
 
         <div class="chart-row">
-            <span>Fun</span>
+            <span id="bar-label-3">Other</span>
+
             <div class="bar-container">
-                <div id="fun-bar" class="bar">0</div>
+                <div id="bar-3" class="bar">0</div>
             </div>
         </div>
 
@@ -104,6 +104,7 @@
         <ul id="list"></ul>
 
         <div id="summary">
+
             <p>
                 Total Income:
                 <span id="total-income">0</span>
@@ -118,6 +119,7 @@
                 Net Balance:
                 <span id="net-balance">0</span>
             </p>
+
         </div>
 
     </div>
@@ -125,8 +127,6 @@
 </div>
 
 <script src="style.js"></script>
-```
 
 </body>
-
 </html>

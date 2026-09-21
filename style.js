@@ -12,14 +12,48 @@ const netbalance = document.querySelector("#net-balance");
 const filtercategory = document.querySelector("#filter-category");
 const filtermonth = document.querySelector("#filter-month");
 
-const foodbar = document.querySelector("#food-bar");
-const transportbar = document.querySelector("#transport-bar");
-const funbar = document.querySelector("#fun-bar");
+const chartTitle = document.querySelector("#chart-title");
+
+const barLabel1 = document.querySelector("#bar-label-1");
+const barLabel2 = document.querySelector("#bar-label-2");
+const barLabel3 = document.querySelector("#bar-label-3");
+
+const bar1 = document.querySelector("#bar-1");
+const bar2 = document.querySelector("#bar-2");
+const bar3 = document.querySelector("#bar-3");
 
 let transections = JSON.parse(localStorage.getItem("transections")) || [];
 
+const incomeCategories = ["Salary", "Freelance", "Other"];
+const expenseCategories = ["Food", "Transport", "Fun"];
+
+let today = new Date().toISOString().split("T")[0];
+
+datesection.max = today;
+
 function saveData() {
     localStorage.setItem("transections", JSON.stringify(transections));
+}
+
+function updateCategories() {
+    category.innerHTML = "";
+
+    let categories;
+
+    if (transection.value === "Income") {
+        categories = incomeCategories;
+    } else {
+        categories = expenseCategories;
+    }
+
+    categories.forEach(function(item) {
+        let option = document.createElement("option");
+
+        option.value = item;
+        option.textContent = item;
+
+        category.appendChild(option);
+    });
 }
 
 function displayTransactions(data) {
@@ -61,6 +95,7 @@ function updateSummary(data) {
     let expense = 0;
 
     data.forEach(function(task) {
+
         if (task.type === "Income") {
             income += Number(task.amount);
         }
@@ -68,6 +103,7 @@ function updateSummary(data) {
         if (task.type === "Expense") {
             expense += Number(task.amount);
         }
+
     });
 
     totalincome.textContent = income;
@@ -76,50 +112,80 @@ function updateSummary(data) {
 }
 
 function updateChart(data) {
-    let food = 0;
-    let transport = 0;
-    let fun = 0;
 
-    data.forEach(function(task) {
-        if (task.type === "Expense" && task.category === "Food") {
-            food += Number(task.amount);
-        }
+    let categories;
 
-        if (task.type === "Expense" && task.category === "Transport") {
-            transport += Number(task.amount);
-        }
+    if (transection.value === "Income") {
 
-        if (task.type === "Expense" && task.category === "Fun") {
-            fun += Number(task.amount);
-        }
-    });
+        categories = incomeCategories;
 
-    let total = food + transport + fun;
+        chartTitle.textContent = "Income by Category";
 
-    let foodPercentage = 0;
-    let transportPercentage = 0;
-    let funPercentage = 0;
+    } else {
 
-    if (total > 0) {
-        foodPercentage = (food / total) * 100;
-        transportPercentage = (transport / total) * 100;
-        funPercentage = (fun / total) * 100;
+        categories = expenseCategories;
+
+        chartTitle.textContent = "Expense by Category";
     }
 
-    foodbar.style.width = foodPercentage + "%";
-    transportbar.style.width = transportPercentage + "%";
-    funbar.style.width = funPercentage + "%";
+    barLabel1.textContent = categories[0];
+    barLabel2.textContent = categories[1];
+    barLabel3.textContent = categories[2];
 
-    foodbar.textContent = food > 0 ? "₹" + food : "0";
-    transportbar.textContent = transport > 0 ? "₹" + transport : "0";
-    funbar.textContent = fun > 0 ? "₹" + fun : "0";
+    let value1 = 0;
+    let value2 = 0;
+    let value3 = 0;
+
+    data.forEach(function(task) {
+
+        if (task.type !== transection.value) {
+            return;
+        }
+
+        if (task.category === categories[0]) {
+            value1 += Number(task.amount);
+        }
+
+        if (task.category === categories[1]) {
+            value2 += Number(task.amount);
+        }
+
+        if (task.category === categories[2]) {
+            value3 += Number(task.amount);
+        }
+
+    });
+
+    let total = value1 + value2 + value3;
+
+    let percentage1 = 0;
+    let percentage2 = 0;
+    let percentage3 = 0;
+
+    if (total > 0) {
+
+        percentage1 = (value1 / total) * 100;
+        percentage2 = (value2 / total) * 100;
+        percentage3 = (value3 / total) * 100;
+
+    }
+
+    bar1.style.width = percentage1 + "%";
+    bar2.style.width = percentage2 + "%";
+    bar3.style.width = percentage3 + "%";
+
+    bar1.textContent = value1 > 0 ? "₹" + value1 : "0";
+    bar2.textContent = value2 > 0 ? "₹" + value2 : "0";
+    bar3.textContent = value3 > 0 ? "₹" + value3 : "0";
 }
 
 function getFilteredTransactions() {
+
     let selectedCategory = filtercategory.value;
     let selectedMonth = filtermonth.value;
 
     let filteredData = transections.filter(function(task) {
+
         let categoryMatch = true;
         let monthMatch = true;
 
@@ -132,53 +198,87 @@ function getFilteredTransactions() {
         }
 
         return categoryMatch && monthMatch;
+
     });
 
     return filteredData;
 }
 
 function updateDashboard() {
+
     let data = getFilteredTransactions();
 
     displayTransactions(data);
+
     updateSummary(data);
+
     updateChart(data);
 }
 
 addtransection.addEventListener("click", function() {
+
     let typeValue = transection.value;
     let amountValue = amount.value;
     let dateValue = datesection.value;
     let categoryValue = category.value;
 
     if (amountValue === "" || dateValue === "") {
+
         alert("Please enter amount and date.");
+
+        return;
+    }
+
+    if (dateValue > today) {
+
+        alert("Future date is not allowed.");
+
         return;
     }
 
     let newTransaction = {
+
         id: Date.now(),
-        amount: amountValue,
+
+        amount: Number(amountValue),
+
         datesection: dateValue,
+
         category: categoryValue,
+
         type: typeValue
     };
 
     transections.push(newTransaction);
 
     saveData();
+
     updateDashboard();
 
     amount.value = "";
+
     datesection.value = "";
 });
 
+transection.addEventListener("change", function() {
+
+    updateCategories();
+
+    filtercategory.value = "All";
+
+    updateDashboard();
+});
+
 filtercategory.addEventListener("change", function() {
+
     updateDashboard();
 });
 
 filtermonth.addEventListener("change", function() {
+
     updateDashboard();
 });
+
+updateCategories();
 
 updateDashboard();
