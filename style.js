@@ -1071,22 +1071,16 @@ function setupSettings() {
    SIDEBAR NAVIGATION
 ========================================== */
 
+/* ==========================================
+   SIDEBAR NAVIGATION
+========================================== */
+
 function setupNavigation() {
-    const nav = $(".sidebar-nav");
-
-    if (nav && !$("#settings-nav-link")) {
-        const link = document.createElement("a");
-
-        link.href = "#settings-section";
-        link.className = "nav-link";
-        link.id = "settings-nav-link";
-        link.innerHTML = "<span>⚙</span> Settings";
-
-        nav.appendChild(link);
-    }
 
     document.querySelectorAll(".sidebar-nav a").forEach(link => {
+
         link.addEventListener("click", () => {
+
             document.querySelectorAll(".sidebar-nav a")
                 .forEach(item => item.classList.remove("active"));
 
@@ -1094,11 +1088,26 @@ function setupNavigation() {
 
             $("#sidebar")?.classList.remove("sidebar-open");
         });
+
     });
 
     window.addEventListener("hashchange", updateActiveNavigation);
 
     updateActiveNavigation();
+}
+
+function updateActiveNavigation() {
+
+    const hash = location.hash || "#dashboard";
+
+    document.querySelectorAll(".sidebar-nav a").forEach(link => {
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === hash
+        );
+
+    });
 }
 
 function navigateTo(hash) {
@@ -1180,14 +1189,11 @@ function initializeApp() {
     }
 
     renderTodayDate();
-    setupSettings();
     setupNavigation();
-    setupAccountMenu();
-    setupPortfolio();
     renderApp();
 
     if (sessionStorage.getItem("financeflowLoggedOut") === "true") {
-        showLoggedOutScreen();
+        sessionStorage.removeItem("financeflowLoggedOut");
     }
 }
 
