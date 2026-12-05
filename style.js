@@ -1007,14 +1007,7 @@ function setupSettings() {
                 </button>
             </div>
 
-            <div class="settings-panel">
-                <h3>Account</h3>
-                <p>Pooja Chauhan</p>
-                <span>Personal Workspace</span>
-                <button class="secondary-button" id="settings-profile">
-                    View Portfolio
-                </button>
-            </div>
+         
 
             <div class="settings-panel">
                 <h3>Export Data</h3>
