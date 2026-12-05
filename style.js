@@ -620,20 +620,40 @@ function closeBudgetModal() {
 setBudgetButton?.addEventListener("click", openBudgetModal);
 $("#budget-cancel")?.addEventListener("click", closeBudgetModal);
 
-$("#budget-save")?.addEventListener("click", () => {
-    const value = Number($("#budget-input")?.value);
+const budgetSaveButton = $("#budget-save");
 
-    if (!Number.isFinite(value) || value <= 0) {
-        showToast("Enter a valid budget amount.");
+budgetSaveButton?.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    const input = $("#budget-input");
+
+    if (!input || input.value.trim() === "") {
+        showToast("Please enter your monthly budget.");
         return;
     }
 
-    monthlyBudget = value;
-    saveBudget();
-    closeBudgetModal();
-    renderBudget();
-    showToast("Monthly budget saved!");
+    const value = Number(input.value);
+
+    if (!Number.isFinite(value) || value <= 0) {
+        showToast("Please enter a valid budget amount.");
+        return;
+    }
+
+    try {
+        localStorage.setItem("monthlyBudget", String(value));
+
+        monthlyBudget = value;
+
+        closeBudgetModal();
+        renderBudget();
+
+        showToast("Budget saved successfully!");
+    } catch (error) {
+        console.error(error);
+        showToast("Budget could not be saved.");
+    }
 });
+
 
 $("#budget-modal")?.addEventListener("click", event => {
     if (event.target.id === "budget-modal") closeBudgetModal();

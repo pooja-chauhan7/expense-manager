@@ -1394,3 +1394,50 @@ body.dark-mode .danger-button {
         height: 185px;
     }
 }
+
+/* =================================
+   BUDGET MODAL FIX
+================================= */
+
+#budget-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#budget-modal.active {
+    display: flex;
+}
+
+#budget-modal .modal-box {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+#budget-modal input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#budget-modal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+body.dark-mode #budget-modal .modal-box {
+    background: #1d2923;
+    color: #ffffff;
+}
+
