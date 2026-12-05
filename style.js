@@ -1,387 +1,500 @@
 
-// =============================================
-// FINANCEFLOW - PERSONAL FINANCE MANAGER
-// COMPLETE JAVASCRIPT
-// =============================================
+/* ==========================================
+   FINANCEFLOW - COMPLETE APP JAVASCRIPT
+========================================== */
 
-// 1. SELECT ELEMENTS
-const transactionForm = document.querySelector("#transection");
-const amountInput = document.querySelector("#amount");
-const categoryInput = document.querySelector("#category");
-const dateInput = document.querySelector("#date");
-const paymentInput = document.querySelector("#payment-method");
-const descriptionInput = document.querySelector("#description");
+const $ = (selector) => document.querySelector(selector);
 
-const addButton = document.querySelector("#add-transection");
-const cancelEditButton = document.querySelector("#cancel-edit");
-const transactionList = document.querySelector("#list");
+const form = $("#transection");
+const amountInput = $("#amount");
+const categoryInput = $("#category");
+const dateInput = $("#date");
+const paymentInput = $("#payment-method");
+const descriptionInput = $("#description");
 
-const totalIncome = document.querySelector("#total-income");
-const totalExpense = document.querySelector("#total-expense");
-const netBalance = document.querySelector("#net-balance");
-const savingsRate = document.querySelector("#savings-rate");
+const addButton = $("#add-transection");
+const cancelEditButton = $("#cancel-edit");
+const transactionList = $("#list");
 
-const searchInput = document.querySelector("#search");
-const filterType = document.querySelector("#filter-type");
-const filterCategory = document.querySelector("#filter-category");
-const filterMonth = document.querySelector("#filter-month");
-const sortSelect = document.querySelector("#sort");
+const totalIncome = $("#total-income");
+const totalExpense = $("#total-expense");
+const netBalance = $("#net-balance");
+const savingsRate = $("#savings-rate");
 
-const chartCanvas = document.querySelector("#chart");
-const chartType = document.querySelector("#chart-type");
+const searchInput = $("#search");
+const filterType = $("#filter-type");
+const filterCategory = $("#filter-category");
+const filterMonth = $("#filter-month");
+const sortSelect = $("#sort");
 
-const budgetProgress = document.querySelector("#budget-progress");
-const budgetSpent = document.querySelector("#budget-spent");
-const budgetLimit = document.querySelector("#budget-limit");
-const budgetMessage = document.querySelector("#budget-message");
-const setBudgetButton = document.querySelector("#set-budget");
+const chartContainer = $("#chart");
+const chartType = $("#chart-type");
 
-const exportButton = document.querySelector("#export-csv");
-const emptyState = document.querySelector("#empty-state");
-const themeToggle = document.querySelector("#theme-toggle");
+const budgetProgress = $("#budget-progress");
+const budgetSpent = $("#budget-spent");
+const budgetLimit = $("#budget-limit");
+const budgetMessage = $("#budget-message");
+const setBudgetButton = $("#set-budget");
 
-// =============================================
-// 2. APP DATA
-// =============================================
+const exportButton = $("#export-csv");
+const emptyState = $("#empty-state");
+const themeToggle = $("#theme-toggle");
 
-let transactions = JSON.parse(
-    localStorage.getItem("transactions")
-) || [];
+const incomeCategories = [
+    "Salary",
+    "Freelance",
+    "Business",
+    "Investment",
+    "Other Income"
+];
 
-let monthlyBudget = Number(
-    localStorage.getItem("monthlyBudget")
-) || 0;
+const expenseCategories = [
+    "Food",
+    "Transport",
+    "Shopping",
+    "Bills",
+    "Entertainment",
+    "Health",
+    "Education",
+    "Rent",
+    "Other"
+];
 
+let transactions = loadJSON("transactions", []);
+let monthlyBudget = Number(localStorage.getItem("monthlyBudget")) || 0;
 let editingId = null;
+let transactionType = null;
+let modalCallback = null;
+let toastTimer = null;
 
-// =============================================
-// 3. HELPER FUNCTIONS
-// =============================================
+/* ==========================================
+   STORAGE
+========================================== */
 
-const saveTransactions = () => {
-    localStorage.setItem(
-        "transactions",
-        JSON.stringify(transactions)
-    );
-};
+function loadJSON(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(fallback) && !Array.isArray(data)
+            ? fallback
+            : data ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
 
-const saveBudget = () => {
-    localStorage.setItem("monthlyBudget", monthlyBudget);
-};
+function saveTransactions() {
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+}
 
-const formatCurrency = (amount) => {
+function saveBudget() {
+    localStorage.setItem("monthlyBudget", String(monthlyBudget));
+}
+
+/* ==========================================
+   HELPERS
+========================================== */
+
+function currency(value) {
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR",
         maximumFractionDigits: 2
-    }).format(amount);
-};
+    }).format(Number(value) || 0);
+}
 
-const today = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
+function today() {
+    const d = new Date();
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0")
+    ].join("-");
+}
 
-    return `${year}-${month}-${day}`;
-};
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
-const escapeHTML = (value) => {
-    return String(value ?? "").replace(/[&<>"']/g, (char) => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[char];
-    });
-};
-
-const getMonthKey = (date) => {
+function monthKey(date) {
     return String(date || "").slice(0, 7);
-};
+}
 
-const getCurrentMonthTransactions = () => {
-    const currentMonth = today().slice(0, 7);
-
-    return transactions.filter(
-        (item) => getMonthKey(item.date) === currentMonth
-    );
-};
-
-// =============================================
-// 4. TOAST NOTIFICATION
-// =============================================
-
-function showToast(message) {
-    let toast = document.querySelector("#app-toast");
-
-    if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "app-toast";
-        document.body.appendChild(toast);
+function getTransactionType(item) {
+    if (item.type === "income" || item.type === "expense") {
+        return item.type;
     }
 
-    toast.textContent = message;
+    // Backward compatibility for old saved transactions
+    return incomeCategories.some(
+        category => category.toLowerCase() ===
+            String(item.category).toLowerCase()
+    ) ? "income" : "expense";
+}
+
+function getCurrentMonthTransactions() {
+    const month = today().slice(0, 7);
+
+    return transactions.filter(item => monthKey(item.date) === month);
+}
+
+/* ==========================================
+   TOAST
+========================================== */
+
+function showToast(message) {
+    const toast = $("#app-toast");
+    const messageElement = $("#toast-message");
+
+    if (!toast) return;
+
+    if (messageElement) {
+        messageElement.textContent = message;
+    } else {
+        toast.textContent = message;
+    }
+
     toast.classList.add("show");
 
-    clearTimeout(showToast.timeout);
+    clearTimeout(toastTimer);
 
-    showToast.timeout = setTimeout(() => {
+    toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 2500);
+    }, 2800);
 }
 
-// =============================================
-// 5. ADD TRANSACTION
-// =============================================
+/* ==========================================
+   CUSTOM CONFIRM MODAL
+========================================== */
 
-if (transactionForm) {
-    transactionForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+function showConfirm(title, message, callback) {
+    const modal = $("#app-modal");
 
-        const amount = Number(amountInput.value);
-        const category = categoryInput.value;
-        const date = dateInput.value;
-        const payment = paymentInput?.value || "Cash";
-        const description = descriptionInput?.value.trim() || "";
+    if (!modal) {
+        if (confirm(message)) callback?.();
+        return;
+    }
 
-        if (!Number.isFinite(amount) || amount <= 0) {
-            showToast("Please enter a valid amount.");
-            amountInput.focus();
-            return;
-        }
+    $("#modal-title").textContent = title;
+    $("#modal-message").textContent = message;
 
-        if (!category || !date) {
-            showToast("Please fill all required fields.");
-            return;
-        }
-
-        const transactionType = category.toLowerCase() === "salary" ||
-            category.toLowerCase() === "freelance" ||
-            category.toLowerCase() === "business" ||
-            category.toLowerCase() === "investment" ||
-            category.toLowerCase() === "income" ||
-            category.toLowerCase() === "other income"
-            ? "income"
-            : "expense";
-
-        const transaction = {
-            id: editingId || Date.now().toString(),
-            amount,
-            category,
-            type: transactionType,
-            date,
-            payment,
-            description
-        };
-
-        if (editingId) {
-            transactions = transactions.map((item) =>
-                String(item.id) === String(editingId)
-                    ? transaction
-                    : item
-            );
-
-            showToast("Transaction updated successfully!");
-        } else {
-            transactions.push(transaction);
-            showToast("Transaction added successfully!");
-        }
-
-        saveTransactions();
-        resetForm();
-        renderApp();
-    });
+    modalCallback = callback;
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
 }
 
-// =============================================
-// 6. RESET FORM
-// =============================================
+function closeConfirm() {
+    const modal = $("#app-modal");
+
+    modal?.classList.remove("active");
+    modal?.setAttribute("aria-hidden", "true");
+
+    modalCallback = null;
+}
+
+$("#modal-cancel")?.addEventListener("click", closeConfirm);
+
+$("#modal-confirm")?.addEventListener("click", () => {
+    const callback = modalCallback;
+    closeConfirm();
+    callback?.();
+});
+
+$("#app-modal")?.addEventListener("click", event => {
+    if (event.target.id === "app-modal") closeConfirm();
+});
+
+/* ==========================================
+   INCOME / EXPENSE SELECTOR
+========================================== */
+
+// Add a transaction type selector to the existing form.
+const categoryGroup = categoryInput?.closest(".form-group");
+
+let typeInput = $("#transaction-type");
+
+if (categoryGroup && !typeInput) {
+    const typeGroup = document.createElement("div");
+    typeGroup.className = "form-group";
+    typeGroup.innerHTML = `
+        <label for="transaction-type">Transaction Type</label>
+        <select id="transaction-type" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+        </select>
+    `;
+
+    categoryGroup.parentElement.insertBefore(typeGroup, categoryGroup);
+    typeInput = $("#transaction-type");
+}
+
+function populateCategories(type, selected = "") {
+    if (!categoryInput) return;
+
+    const categories = type === "income"
+        ? incomeCategories
+        : expenseCategories;
+
+    categoryInput.innerHTML = `
+        <option value="">Select category</option>
+        ${categories.map(category =>
+            `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+        ).join("")}
+    `;
+
+    if (selected && categories.includes(selected)) {
+        categoryInput.value = selected;
+    }
+}
+
+typeInput?.addEventListener("change", () => {
+    populateCategories(typeInput.value);
+});
+
+populateCategories(typeInput?.value || "expense");
+
+/* ==========================================
+   FORM SUBMIT - ADD / UPDATE
+========================================== */
+
+form?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const amount = Number(amountInput.value);
+    const type = typeInput?.value || "expense";
+    const category = categoryInput.value;
+    const date = dateInput.value;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showToast("Please enter a valid amount.");
+        amountInput.focus();
+        return;
+    }
+
+    if (!category || !date) {
+        showToast("Please complete all required fields.");
+        return;
+    }
+
+    const transaction = {
+        id: editingId || (
+            crypto.randomUUID?.() || Date.now().toString()
+        ),
+        amount,
+        type,
+        category,
+        date,
+        payment: paymentInput?.value || "Cash",
+        description: descriptionInput?.value.trim() || ""
+    };
+
+    if (editingId) {
+        transactions = transactions.map(item =>
+            String(item.id) === String(editingId)
+                ? transaction
+                : item
+        );
+
+        showToast("Transaction updated successfully.");
+    } else {
+        transactions.push(transaction);
+        showToast("Transaction added successfully.");
+    }
+
+    saveTransactions();
+    resetForm();
+    renderApp();
+});
 
 function resetForm() {
-    transactionForm?.reset();
+    form?.reset();
 
     editingId = null;
 
-    if (addButton) {
-        addButton.textContent = "Add Transaction";
+    if (typeInput) {
+        typeInput.value = "expense";
+        populateCategories("expense");
     }
 
-    if (cancelEditButton) {
-        cancelEditButton.style.display = "none";
-    }
+    if (dateInput) dateInput.value = today();
 
-    if (dateInput) {
-        dateInput.value = today();
-    }
+    if (addButton) addButton.textContent = "+ Add Transaction";
+
+    cancelEditButton?.classList.add("hidden");
 }
 
 cancelEditButton?.addEventListener("click", resetForm);
 
-// =============================================
-// 7. EDIT TRANSACTION
-// =============================================
+/* ==========================================
+   EDIT TRANSACTION
+========================================== */
 
 function editTransaction(id) {
-    const transaction = transactions.find(
-        (item) => String(item.id) === String(id)
+    const item = transactions.find(
+        transaction => String(transaction.id) === String(id)
     );
 
-    if (!transaction) return;
+    if (!item) return;
 
-    editingId = transaction.id;
+    editingId = item.id;
 
-    amountInput.value = transaction.amount;
-    categoryInput.value = transaction.category;
-    dateInput.value = transaction.date;
+    const type = getTransactionType(item);
 
-    if (paymentInput) {
-        paymentInput.value = transaction.payment || "Cash";
+    if (typeInput) {
+        typeInput.value = type;
     }
 
-    if (descriptionInput) {
-        descriptionInput.value = transaction.description || "";
-    }
+    populateCategories(type, item.category);
 
-    if (addButton) {
-        addButton.textContent = "Update Transaction";
-    }
+    amountInput.value = item.amount;
+    dateInput.value = item.date;
+    paymentInput.value = item.payment || "Cash";
+    descriptionInput.value = item.description || "";
 
-    if (cancelEditButton) {
-        cancelEditButton.style.display = "inline-flex";
-    }
+    addButton.textContent = "Update Transaction";
+    cancelEditButton?.classList.remove("hidden");
 
-    transactionForm?.scrollIntoView({
+    $("#transaction-form-section")?.scrollIntoView({
         behavior: "smooth",
-        block: "center"
+        block: "start"
     });
 }
 
-// =============================================
-// 8. DELETE TRANSACTION
-// =============================================
+/* ==========================================
+   DELETE TRANSACTION
+========================================== */
 
 function deleteTransaction(id) {
-    const confirmed = confirm(
-        "Are you sure you want to delete this transaction?"
+    showConfirm(
+        "Delete Transaction",
+        "Are you sure you want to permanently delete this transaction?",
+        () => {
+            transactions = transactions.filter(
+                item => String(item.id) !== String(id)
+            );
+
+            saveTransactions();
+            renderApp();
+            showToast("Transaction deleted.");
+        }
     );
-
-    if (!confirmed) return;
-
-    transactions = transactions.filter(
-        (item) => String(item.id) !== String(id)
-    );
-
-    saveTransactions();
-    renderApp();
-
-    showToast("Transaction deleted.");
 }
 
-// =============================================
-// 9. FILTER TRANSACTIONS
-// =============================================
+/* ==========================================
+   FILTER CATEGORY OPTIONS
+========================================== */
+
+function populateFilterCategories() {
+    if (!filterCategory) return;
+
+    const selected = filterCategory.value;
+
+    const categories = [...new Set(
+        transactions.map(item => item.category).filter(Boolean)
+    )].sort();
+
+    filterCategory.innerHTML = `
+        <option value="all">All Categories</option>
+        ${categories.map(category =>
+            `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+        ).join("")}
+    `;
+
+    if (categories.includes(selected)) {
+        filterCategory.value = selected;
+    }
+}
+
+/* ==========================================
+   FILTER + SORT
+========================================== */
 
 function getFilteredTransactions() {
-    let filtered = [...transactions];
+    let result = [...transactions];
 
     const search = searchInput?.value.toLowerCase().trim() || "";
     const type = filterType?.value || "all";
     const category = filterCategory?.value || "all";
-    const month = filterMonth?.value || "all";
+    const month = filterMonth?.value || "";
     const sort = sortSelect?.value || "newest";
 
     if (search) {
-        filtered = filtered.filter((item) =>
-            `${item.category} ${item.description} ${item.payment}`
-                .toLowerCase()
-                .includes(search)
+        result = result.filter(item =>
+            [
+                item.category,
+                item.description,
+                item.payment,
+                getTransactionType(item)
+            ].join(" ").toLowerCase().includes(search)
         );
     }
 
     if (type !== "all") {
-        filtered = filtered.filter(
-            (item) => item.type === type
+        result = result.filter(
+            item => getTransactionType(item) === type
         );
     }
 
     if (category !== "all") {
-        filtered = filtered.filter(
-            (item) => item.category === category
-        );
+        result = result.filter(item => item.category === category);
     }
 
-    if (month !== "all") {
-        filtered = filtered.filter(
-            (item) => getMonthKey(item.date) === month
-        );
+    if (month) {
+        result = result.filter(item => monthKey(item.date) === month);
     }
 
     if (sort === "newest") {
-        filtered.sort((a, b) => b.date.localeCompare(a.date));
+        result.sort((a, b) => b.date.localeCompare(a.date));
     } else if (sort === "oldest") {
-        filtered.sort((a, b) => a.date.localeCompare(b.date));
+        result.sort((a, b) => a.date.localeCompare(b.date));
     } else if (sort === "high") {
-        filtered.sort((a, b) => b.amount - a.amount);
+        result.sort((a, b) => b.amount - a.amount);
     } else if (sort === "low") {
-        filtered.sort((a, b) => a.amount - b.amount);
+        result.sort((a, b) => a.amount - b.amount);
     }
 
-    return filtered;
+    return result;
 }
 
-// =============================================
-// 10. DISPLAY TRANSACTIONS
-// =============================================
+/* ==========================================
+   TRANSACTION TABLE
+========================================== */
 
 function renderTransactions() {
     if (!transactionList) return;
 
-    const filtered = getFilteredTransactions();
+    const result = getFilteredTransactions();
 
     transactionList.innerHTML = "";
 
-    if (filtered.length === 0) {
-        if (emptyState) emptyState.style.display = "block";
-        return;
+    if (emptyState) {
+        emptyState.style.display = result.length ? "none" : "block";
     }
 
-    if (emptyState) emptyState.style.display = "none";
-
-    filtered.forEach((item) => {
+    result.forEach(item => {
+        const type = getTransactionType(item);
         const row = document.createElement("tr");
-
-        const safeId = escapeHTML(item.id);
-        const safeCategory = escapeHTML(item.category);
-        const safeDate = escapeHTML(item.date);
-        const safePayment = escapeHTML(item.payment || "Cash");
-        const safeDescription = escapeHTML(item.description || "-");
-
-        const isIncome = item.type === "income";
 
         row.innerHTML = `
             <td>
-                <strong>${safeCategory}</strong>
-                <br>
-                <small>${safeDescription}</small>
+                <strong>${escapeHTML(item.description || item.category)}</strong>
+                <small class="transaction-subtitle">${escapeHTML(item.description ? item.category : type)}</small>
             </td>
-
-            <td>${safeDate}</td>
-
-            <td>${safePayment}</td>
-
-            <td class="${isIncome ? "income-text" : "expense-text"}">
-                ${isIncome ? "+" : "-"}${formatCurrency(item.amount)}
+            <td>${escapeHTML(item.category)}</td>
+            <td>${escapeHTML(item.date)}</td>
+            <td>${escapeHTML(item.payment || "Cash")}</td>
+            <td class="${type === "income" ? "income-text" : "expense-text"}">
+                ${type === "income" ? "+" : "-"}${currency(item.amount)}
             </td>
-
             <td>
                 <div class="action-buttons">
-                    <button type="button" data-action="edit" data-id="${safeId}" aria-label="Edit transaction">✏️</button>
-                    <button type="button" data-action="delete" data-id="${safeId}" aria-label="Delete transaction">🗑️</button>
+                    <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}" aria-label="Edit">✏️</button>
+                    <button type="button" data-action="delete" data-id="${escapeHTML(item.id)}" aria-label="Delete">🗑️</button>
                 </div>
             </td>
         `;
@@ -390,299 +503,267 @@ function renderTransactions() {
     });
 }
 
-// =============================================
-// 11. SUMMARY CARDS
-// =============================================
+transactionList?.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    if (button.dataset.action === "edit") {
+        editTransaction(button.dataset.id);
+    }
+
+    if (button.dataset.action === "delete") {
+        deleteTransaction(button.dataset.id);
+    }
+});
+
+/* ==========================================
+   DASHBOARD SUMMARY
+========================================== */
 
 function renderSummary() {
     const income = transactions
-        .filter((item) => item.type === "income")
+        .filter(item => getTransactionType(item) === "income")
         .reduce((sum, item) => sum + Number(item.amount), 0);
 
     const expense = transactions
-        .filter((item) => item.type === "expense")
+        .filter(item => getTransactionType(item) === "expense")
         .reduce((sum, item) => sum + Number(item.amount), 0);
 
     const balance = income - expense;
+    const rate = income > 0 ? (balance / income) * 100 : 0;
 
-    const rate = income > 0
-        ? (balance / income) * 100
-        : 0;
-
-    if (totalIncome) {
-        totalIncome.textContent = formatCurrency(income);
-    }
-
-    if (totalExpense) {
-        totalExpense.textContent = formatCurrency(expense);
-    }
-
-    if (netBalance) {
-        netBalance.textContent = formatCurrency(balance);
-    }
+    if (totalIncome) totalIncome.textContent = currency(income);
+    if (totalExpense) totalExpense.textContent = currency(expense);
+    if (netBalance) netBalance.textContent = currency(balance);
 
     if (savingsRate) {
         savingsRate.textContent = `${rate.toFixed(1)}%`;
     }
-}
 
-// =============================================
-// 12. MONTHLY BUDGET
-// =============================================
+    const insight = $("#financial-insight");
 
-function renderBudget() {
-    const currentTransactions = getCurrentMonthTransactions();
-
-    const spent = currentTransactions
-        .filter((item) => item.type === "expense")
-        .reduce((sum, item) => sum + Number(item.amount), 0);
-
-    const percentage = monthlyBudget > 0
-        ? (spent / monthlyBudget) * 100
-        : 0;
-
-    if (budgetSpent) {
-        budgetSpent.textContent = formatCurrency(spent);
-    }
-
-    if (budgetLimit) {
-        budgetLimit.textContent = formatCurrency(monthlyBudget);
-    }
-
-    if (budgetProgress) {
-        budgetProgress.style.width =
-            `${Math.min(percentage, 100)}%`;
-
-        budgetProgress.style.background =
-            percentage >= 100 ? "#e05252" :
-            percentage >= 80 ? "#e6a23c" :
-            "#16a36a";
-    }
-
-    if (budgetMessage) {
-        if (monthlyBudget <= 0) {
-            budgetMessage.textContent = "Set a monthly budget to start tracking.";
-        } else if (spent > monthlyBudget) {
-            budgetMessage.textContent =
-                `Budget exceeded by ${formatCurrency(spent - monthlyBudget)}.`;
+    if (insight) {
+        if (!transactions.length) {
+            insight.textContent =
+                "Add your transactions to start understanding your spending habits.";
+        } else if (balance < 0) {
+            insight.textContent =
+                "Your expenses are currently higher than your income. Review your spending.";
+        } else if (income === 0) {
+            insight.textContent =
+                "Add your income to get a clearer picture of your savings.";
         } else {
-            budgetMessage.textContent =
-                `${formatCurrency(monthlyBudget - spent)} remaining this month.`;
+            insight.textContent =
+                `You have saved ${currency(balance)} from your recorded income. Keep tracking your progress!`;
         }
     }
 }
 
-setBudgetButton?.addEventListener("click", () => {
-    const value = prompt(
-        "Enter your monthly budget in INR:",
-        monthlyBudget || ""
-    );
+/* ==========================================
+   MONTHLY BUDGET + MODAL
+========================================== */
 
-    if (value === null) return;
+function renderBudget() {
+    const monthTransactions = getCurrentMonthTransactions();
 
-    const budget = Number(value);
+    const spent = monthTransactions
+        .filter(item => getTransactionType(item) === "expense")
+        .reduce((sum, item) => sum + Number(item.amount), 0);
 
-    if (!Number.isFinite(budget) || budget <= 0) {
-        showToast("Please enter a valid budget.");
-        return;
+    const percent = monthlyBudget > 0
+        ? (spent / monthlyBudget) * 100
+        : 0;
+
+    if (budgetSpent) budgetSpent.textContent = currency(spent);
+    if (budgetLimit) budgetLimit.textContent = currency(monthlyBudget);
+
+    if (budgetProgress) {
+        budgetProgress.style.width = `${Math.min(percent, 100)}%`;
+        budgetProgress.style.background =
+            percent >= 100 ? "#e05252" :
+            percent >= 80 ? "#e6a23c" :
+            "#16a36a";
     }
 
-    monthlyBudget = budget;
-    saveBudget();
-    renderBudget();
-
-    showToast("Monthly budget updated!");
-});
-
-// =============================================
-// 13. ANALYTICS CHART
-// =============================================
-
-function renderChart() {
-    if (!chartCanvas) return;
-
-    const context = chartCanvas.getContext("2d");
-
-    if (!context) return;
-
-    const width = chartCanvas.clientWidth || 500;
-    const height = 280;
-
-    const ratio = window.devicePixelRatio || 1;
-
-    chartCanvas.width = width * ratio;
-    chartCanvas.height = height * ratio;
-
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const currentMonth = today().slice(0, 7);
-
-    const monthlyTransactions = transactions.filter(
-        (item) => getMonthKey(item.date) === currentMonth
-    );
-
-    const categoryTotals = {};
-
-    monthlyTransactions
-        .filter((item) => item.type === "expense")
-        .forEach((item) => {
-            categoryTotals[item.category] =
-                (categoryTotals[item.category] || 0) +
-                Number(item.amount);
-        });
-
-    const data = Object.entries(categoryTotals);
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    const textColor = isDark ? "#e8f0eb" : "#44534a";
-    const gridColor = isDark ? "#2b3b32" : "#e8eeea";
-
-    context.clearRect(0, 0, width, height);
-
-    if (data.length === 0) {
-        context.fillStyle = textColor;
-        context.font = "14px Arial";
-        context.textAlign = "center";
-
-        context.fillText(
-            "No expense data for this month",
-            width / 2,
-            height / 2
-        );
-
-        return;
+    if (budgetMessage) {
+        if (!monthlyBudget) {
+            budgetMessage.textContent =
+                "Set a budget to start tracking your spending.";
+        } else if (spent > monthlyBudget) {
+            budgetMessage.textContent =
+                `You exceeded your budget by ${currency(spent - monthlyBudget)}.`;
+        } else {
+            budgetMessage.textContent =
+                `${currency(monthlyBudget - spent)} remaining this month.`;
+        }
     }
-
-    const maxValue = Math.max(...data.map((item) => item[1]));
-    const padding = 35;
-    const chartHeight = height - 75;
-    const chartWidth = width - padding * 2;
-
-    context.strokeStyle = gridColor;
-    context.beginPath();
-    context.moveTo(padding, 15);
-    context.lineTo(padding, chartHeight + 15);
-    context.lineTo(width - 10, chartHeight + 15);
-    context.stroke();
-
-    if (chartType?.value === "pie") {
-        const total = data.reduce((sum, item) => sum + item[1], 0);
-
-        const colors = [
-            "#16a36a", "#4388d6", "#e6a23c",
-            "#d66b8b", "#8c75d8", "#40a7b5",
-            "#e07843", "#7eaa64"
-        ];
-
-        let startAngle = -Math.PI / 2;
-
-        const centerX = width / 2;
-        const centerY = height / 2;
-        const radius = Math.min(width, height) * 0.30;
-
-        data.forEach((item, index) => {
-            const angle = (item[1] / total) * Math.PI * 2;
-
-            context.beginPath();
-            context.moveTo(centerX, centerY);
-            context.arc(
-                centerX,
-                centerY,
-                radius,
-                startAngle,
-                startAngle + angle
-            );
-
-            context.closePath();
-            context.fillStyle = colors[index % colors.length];
-            context.fill();
-
-            startAngle += angle;
-        });
-
-        return;
-    }
-
-    const barWidth = Math.min(
-        55,
-        chartWidth / data.length * 0.55
-    );
-
-    const gap = chartWidth / data.length;
-
-    data.forEach((item, index) => {
-        const barHeight = (item[1] / maxValue) * chartHeight;
-
-        const x = padding + index * gap + (gap - barWidth) / 2;
-        const y = chartHeight + 15 - barHeight;
-
-        context.fillStyle = "#16a36a";
-
-        context.beginPath();
-        context.roundRect(
-            x,
-            y,
-            barWidth,
-            barHeight,
-            6
-        );
-
-        context.fill();
-
-        context.fillStyle = textColor;
-        context.font = "11px Arial";
-        context.textAlign = "center";
-
-        context.fillText(
-            item[0].slice(0, 9),
-            x + barWidth / 2,
-            height - 12
-        );
-    });
 }
 
-// =============================================
-// 14. CSV EXPORT
-// =============================================
+function openBudgetModal() {
+    const modal = $("#budget-modal");
+    const input = $("#budget-input");
+
+    if (!modal || !input) return;
+
+    input.value = monthlyBudget || "";
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+    input.focus();
+}
+
+function closeBudgetModal() {
+    const modal = $("#budget-modal");
+    modal?.classList.remove("active");
+    modal?.setAttribute("aria-hidden", "true");
+}
+
+setBudgetButton?.addEventListener("click", openBudgetModal);
+$("#budget-cancel")?.addEventListener("click", closeBudgetModal);
+
+$("#budget-save")?.addEventListener("click", () => {
+    const value = Number($("#budget-input")?.value);
+
+    if (!Number.isFinite(value) || value <= 0) {
+        showToast("Enter a valid budget amount.");
+        return;
+    }
+
+    monthlyBudget = value;
+    saveBudget();
+    closeBudgetModal();
+    renderBudget();
+    showToast("Monthly budget saved!");
+});
+
+$("#budget-modal")?.addEventListener("click", event => {
+    if (event.target.id === "budget-modal") closeBudgetModal();
+});
+
+/* ==========================================
+   ANALYTICS CHART
+========================================== */
+
+const chartColors = [
+    "#16a36a", "#4388d6", "#e6a23c", "#d66b8b",
+    "#8c75d8", "#40a7b5", "#e07843", "#7eaa64",
+    "#a58b62"
+];
+
+function renderChart() {
+    if (!chartContainer) return;
+
+    const expenses = transactions.filter(
+        item => getTransactionType(item) === "expense"
+    );
+
+    const totals = {};
+
+    expenses.forEach(item => {
+        totals[item.category] =
+            (totals[item.category] || 0) + Number(item.amount);
+    });
+
+    const entries = Object.entries(totals)
+        .sort((a, b) => b[1] - a[1]);
+
+    if (!entries.length) {
+        chartContainer.innerHTML = `
+            <p class="chart-empty">
+                Add expenses to see your analytics.
+            </p>
+        `;
+        return;
+    }
+
+    const total = entries.reduce((sum, item) => sum + item[1], 0);
+
+    if (chartType?.value === "pie") {
+        let current = 0;
+
+        const gradient = entries.map((item, index) => {
+            const start = current;
+            current += (item[1] / total) * 100;
+
+            return `${chartColors[index % chartColors.length]} ${start}% ${current}%`;
+        }).join(", ");
+
+        chartContainer.innerHTML = `
+            <div class="pie-chart-layout">
+                <div class="pie-chart" style="background:conic-gradient(${gradient})">
+                    <div class="pie-chart-center">
+                        <strong>${currency(total)}</strong>
+                        <span>Total spent</span>
+                    </div>
+                </div>
+                <div class="chart-legend">
+                    ${entries.map((item, index) => `
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background:${chartColors[index % chartColors.length]}"></span>
+                            <span>${escapeHTML(item[0])}</span>
+                            <strong>${((item[1] / total) * 100).toFixed(1)}%</strong>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+
+        return;
+    }
+
+    const maximum = Math.max(...entries.map(item => item[1]));
+
+    chartContainer.innerHTML = `
+        <div class="bar-chart-list">
+            ${entries.map((item, index) => `
+                <div class="bar-chart-item">
+                    <div class="bar-chart-label">
+                        <span>${escapeHTML(item[0])}</span>
+                        <strong>${currency(item[1])}</strong>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill"
+                            style="width:${(item[1] / maximum) * 100}%;background:${chartColors[index % chartColors.length]}">
+                        </div>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+/* ==========================================
+   CSV EXPORT
+========================================== */
 
 exportButton?.addEventListener("click", () => {
-    if (transactions.length === 0) {
-        showToast("No transactions available to export.");
+    if (!transactions.length) {
+        showToast("There are no transactions to export.");
         return;
     }
 
     const headers = [
-        "Date",
-        "Type",
-        "Category",
-        "Amount",
-        "Payment Method",
-        "Description"
+        "Date", "Type", "Category",
+        "Amount", "Payment Method", "Description"
     ];
 
-    const rows = transactions.map((item) => [
+    const rows = transactions.map(item => [
         item.date,
-        item.type,
+        getTransactionType(item),
         item.category,
         item.amount,
         item.payment || "Cash",
         item.description || ""
     ]);
 
-    const csvContent = [
-        headers,
-        ...rows
-    ].map((row) =>
-        row.map((value) =>
+    const csv = [headers, ...rows]
+        .map(row => row.map(value =>
             `"${String(value ?? "").replace(/"/g, '""')}"`
-        ).join(",")
-    ).join("\n");
+        ).join(","))
+        .join("\n");
 
-    const blob = new Blob(
-        ["\uFEFF" + csvContent],
-        { type: "text/csv;charset=utf-8;" }
-    );
+    const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+    });
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -695,113 +776,410 @@ exportButton?.addEventListener("click", () => {
     link.remove();
 
     URL.revokeObjectURL(url);
-
-    showToast("CSV exported successfully!");
+    showToast("CSV downloaded successfully.");
 });
 
-// =============================================
-// 15. DARK MODE
-// =============================================
+/* ==========================================
+   LIGHT / DARK THEME
+========================================== */
 
-function applyTheme() {
-    const theme = localStorage.getItem("theme") || "light";
+function applyTheme(theme) {
+    const isDark = theme === "dark";
 
-    document.body.classList.toggle(
-        "dark-mode",
-        theme === "dark"
-    );
+    document.body.classList.toggle("dark-mode", isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
 
     if (themeToggle) {
-        themeToggle.textContent =
-            theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+        themeToggle.innerHTML = isDark
+            ? "<span>☀</span><span>Switch to Light Mode</span>"
+            : "<span>☾</span><span>Switch to Dark Mode</span>";
+    }
+
+    const metaTheme = $('meta[name="theme-color"]');
+
+    if (metaTheme) {
+        metaTheme.content = isDark ? "#101915" : "#f5f8f6";
     }
 }
 
 themeToggle?.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("dark-mode");
-
-    localStorage.setItem(
-        "theme",
-        isDark ? "dark" : "light"
-    );
-
-    applyTheme();
+    const isDark = document.body.classList.contains("dark-mode");
+    applyTheme(isDark ? "light" : "dark");
     renderChart();
+    showToast(isDark ? "Light mode enabled." : "Dark mode enabled.");
 });
 
-// =============================================
-// 16. FILTER EVENT LISTENERS
-// =============================================
+applyTheme(localStorage.getItem("theme") || "light");
 
-[
-    searchInput,
-    filterType,
-    filterCategory,
-    filterMonth,
-    sortSelect
-].forEach((element) => {
-    element?.addEventListener("input", renderTransactions);
-    element?.addEventListener("change", renderTransactions);
-});
+/* ==========================================
+   FILTER EVENTS
+========================================== */
 
-// =============================================
-// 17. CHART TYPE CHANGE
-// =============================================
+[searchInput, filterType, filterCategory, filterMonth, sortSelect]
+    .forEach(element => {
+        element?.addEventListener("input", renderTransactions);
+        element?.addEventListener("change", renderTransactions);
+    });
 
 chartType?.addEventListener("change", renderChart);
 
-// =============================================
-// 18. TRANSACTION ACTIONS
-// =============================================
+/* ==========================================
+   TODAY DATE
+========================================== */
 
-transactionList?.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-action]");
+function renderTodayDate() {
+    const element = $("#today-date");
 
-    if (!button) return;
+    if (element) {
+        element.textContent = new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+}
 
-    const id = button.dataset.id;
-    const action = button.dataset.action;
+/* ==========================================
+   ACCOUNT DROPDOWN + LOGOUT
+========================================== */
 
-    if (action === "edit") {
-        editTransaction(id);
+function setupAccountMenu() {
+    const avatar = $(".topbar-avatar");
+
+    if (!avatar) return;
+
+    avatar.textContent = "P";
+    avatar.setAttribute("role", "button");
+    avatar.setAttribute("tabindex", "0");
+    avatar.setAttribute("aria-label", "Open account menu");
+
+    const profile = document.createElement("div");
+    profile.className = "account-menu";
+    profile.id = "account-menu";
+
+    profile.innerHTML = `
+        <div class="account-menu-heading">
+            <strong>Pooja Chauhan</strong>
+            <span>Personal Account</span>
+        </div>
+        <button type="button" data-account-action="profile">My Portfolio</button>
+        <button type="button" data-account-action="settings">Settings</button>
+        <button type="button" data-account-action="logout">Log Out</button>
+    `;
+
+    avatar.parentElement.style.position = "relative";
+    avatar.parentElement.appendChild(profile);
+
+    const toggle = () => profile.classList.toggle("show");
+
+    avatar.addEventListener("click", toggle);
+    avatar.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
+        }
+    });
+
+    document.addEventListener("click", event => {
+        if (!avatar.parentElement.contains(event.target)) {
+            profile.classList.remove("show");
+        }
+    });
+
+    profile.addEventListener("click", event => {
+        const button = event.target.closest("[data-account-action]");
+        if (!button) return;
+
+        profile.classList.remove("show");
+
+        const action = button.dataset.accountAction;
+
+        if (action === "profile") {
+            navigateTo("#portfolio-section");
+        }
+
+        if (action === "settings") {
+            navigateTo("#settings-section");
+        }
+
+        if (action === "logout") {
+            logout();
+        }
+    });
+}
+
+/* ==========================================
+   LOGOUT - LOCAL APP SESSION
+========================================== */
+
+function logout() {
+    showConfirm(
+        "Log Out",
+        "This will close your current local workspace session. Your saved transactions and budget will remain on this device.",
+        () => {
+            sessionStorage.setItem("financeflowLoggedOut", "true");
+            showLoggedOutScreen();
+        }
+    );
+}
+
+function showLoggedOutScreen() {
+    let screen = $("#logout-screen");
+
+    if (!screen) {
+        screen = document.createElement("div");
+        screen.id = "logout-screen";
+        screen.className = "logout-screen";
+
+        screen.innerHTML = `
+            <div class="logout-box">
+                <div class="logout-logo">F</div>
+                <h2>You are logged out</h2>
+                <p>Your FinanceFlow data is still saved on this device.</p>
+                <button type="button" class="primary-button" id="continue-session">
+                    Continue as Pooja
+                </button>
+            </div>
+        `;
+
+        document.body.appendChild(screen);
     }
 
-    if (action === "delete") {
-        deleteTransaction(id);
+    screen.classList.add("show");
+
+    $("#continue-session")?.addEventListener("click", () => {
+        sessionStorage.removeItem("financeflowLoggedOut");
+        screen.classList.remove("show");
+        showToast("Welcome back!");
+    }, { once: true });
+}
+
+/* ==========================================
+   SETTINGS PAGE
+========================================== */
+
+function setupSettings() {
+    const main = $(".main-content");
+    const footer = $(".footer");
+
+    if (!main || $("#settings-section")) return;
+
+    const section = document.createElement("section");
+
+    section.className = "page-section";
+    section.id = "settings-section";
+
+    section.innerHTML = `
+        <div class="section-heading">
+            <div>
+                <p class="section-eyebrow">PREFERENCES</p>
+                <h2>Settings</h2>
+                <p>Manage your FinanceFlow workspace.</p>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <div class="settings-panel">
+                <h3>Appearance</h3>
+                <p>Choose how FinanceFlow looks on your device.</p>
+                <button class="secondary-button" id="settings-theme">
+                    Change Theme
+                </button>
+            </div>
+
+            <div class="settings-panel">
+                <h3>Account</h3>
+                <p>Pooja Chauhan</p>
+                <span>Personal Workspace</span>
+                <button class="secondary-button" id="settings-profile">
+                    View Portfolio
+                </button>
+            </div>
+
+            <div class="settings-panel">
+                <h3>Export Data</h3>
+                <p>Download your transaction history as a CSV file.</p>
+                <button class="secondary-button" id="settings-export">
+                    Export Transactions
+                </button>
+            </div>
+
+            <div class="settings-panel">
+                <h3>Delete All Transactions</h3>
+                <p>Remove saved transactions from this browser. This cannot be undone.</p>
+                <button class="danger-button" id="clear-data">
+                    Clear Transaction Data
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-note">
+            <strong>Privacy note:</strong>
+            FinanceFlow currently stores data locally in this browser.
+            It does not use a connected account or cloud login.
+        </div>
+    `;
+
+    if (footer) {
+        main.insertBefore(section, footer);
+    } else {
+        main.appendChild(section);
+    }
+
+    $("#settings-theme")?.addEventListener("click", () => {
+        const dark = document.body.classList.contains("dark-mode");
+        applyTheme(dark ? "light" : "dark");
+        renderChart();
+    });
+
+    $("#settings-profile")?.addEventListener("click", () => {
+        navigateTo("#portfolio-section");
+    });
+
+    $("#settings-export")?.addEventListener("click", () => {
+        exportButton?.click();
+    });
+
+    $("#clear-data")?.addEventListener("click", () => {
+        showConfirm(
+            "Clear All Transactions",
+            "This permanently deletes all saved transactions. Your monthly budget and theme will remain.",
+            () => {
+                transactions = [];
+                saveTransactions();
+                renderApp();
+                showToast("All transactions cleared.");
+            }
+        );
+    });
+}
+
+/* ==========================================
+   SIDEBAR NAVIGATION
+========================================== */
+
+function setupNavigation() {
+    const nav = $(".sidebar-nav");
+
+    if (nav && !$("#settings-nav-link")) {
+        const link = document.createElement("a");
+
+        link.href = "#settings-section";
+        link.className = "nav-link";
+        link.id = "settings-nav-link";
+        link.innerHTML = "<span>⚙</span> Settings";
+
+        nav.appendChild(link);
+    }
+
+    document.querySelectorAll(".sidebar-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".sidebar-nav a")
+                .forEach(item => item.classList.remove("active"));
+
+            link.classList.add("active");
+
+            $("#sidebar")?.classList.remove("sidebar-open");
+        });
+    });
+
+    window.addEventListener("hashchange", updateActiveNavigation);
+
+    updateActiveNavigation();
+}
+
+function navigateTo(hash) {
+    const target = document.querySelector(hash);
+
+    if (!target) return;
+
+    target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    history.replaceState(null, "", hash);
+
+    updateActiveNavigation();
+}
+
+function updateActiveNavigation() {
+    const hash = location.hash || "#dashboard";
+
+    document.querySelectorAll(".sidebar-nav a").forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === hash);
+    });
+}
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+$("#mobile-menu")?.addEventListener("click", () => {
+    $("#sidebar")?.classList.toggle("sidebar-open");
+});
+
+document.addEventListener("click", event => {
+    const sidebar = $("#sidebar");
+    const menuButton = $("#mobile-menu");
+
+    if (
+        sidebar &&
+        menuButton &&
+        !sidebar.contains(event.target) &&
+        !menuButton.contains(event.target)
+    ) {
+        sidebar.classList.remove("sidebar-open");
     }
 });
 
-// =============================================
-// 19. RENDER COMPLETE APP
-// =============================================
+/* ==========================================
+   PORTFOLIO HELPERS
+========================================== */
+
+function setupPortfolio() {
+    const portfolioHeading = $("#portfolio-section .portfolio-intro h1");
+
+    if (portfolioHeading) {
+        portfolioHeading.textContent = "Pooja Chauhan";
+    }
+
+    const avatar = $(".topbar-avatar");
+
+    if (avatar) avatar.title = "Pooja Chauhan - Account";
+}
+
+/* ==========================================
+   MAIN RENDER
+========================================== */
 
 function renderApp() {
+    populateFilterCategories();
     renderTransactions();
     renderSummary();
     renderBudget();
     renderChart();
 }
 
-// =============================================
-// 20. INITIALIZE APP
-// =============================================
-
 function initializeApp() {
-    applyTheme();
-
     if (dateInput && !dateInput.value) {
         dateInput.value = today();
     }
 
-    if (cancelEditButton) {
-        cancelEditButton.style.display = "none";
-    }
-
+    renderTodayDate();
+    setupSettings();
+    setupNavigation();
+    setupAccountMenu();
+    setupPortfolio();
     renderApp();
+
+    if (sessionStorage.getItem("financeflowLoggedOut") === "true") {
+        showLoggedOutScreen();
+    }
 }
 
 initializeApp();
 
-// =============================================
-// FINANCEFLOW JAVASCRIPT COMPLETE
-// =============================================
+/* ==========================================
+   FINANCEFLOW - END
+========================================== */

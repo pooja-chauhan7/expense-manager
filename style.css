@@ -954,3 +954,443 @@ body.dark-mode .skill-list span {
         flex: 1;
     }
 }
+
+/* =====================================
+   FINANCEFLOW - FUNCTIONAL UI FIXES
+===================================== */
+
+/* Dark theme */
+body.dark-mode {
+    --background: #101915;
+    --surface: #19251f;
+    --text: #e8f0eb;
+    --muted: #9aa99f;
+    --border: #2b3b32;
+    --primary: #25b77a;
+    --primary-dark: #8de0b2;
+    background: var(--background);
+    color: var(--text);
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .summary-card,
+body.dark-mode .budget-card,
+body.dark-mode .analytics-card,
+body.dark-mode .transaction-form,
+body.dark-mode .filter-card,
+body.dark-mode .table-card,
+body.dark-mode .portfolio-card,
+body.dark-mode .settings-panel,
+body.dark-mode .modal-box {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #202d26;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark-mode .table-wrapper th {
+    background: #202d26;
+}
+
+body.dark-mode .table-wrapper td {
+    border-color: var(--border);
+}
+
+body.dark-mode .sidebar-nav a {
+    color: var(--muted);
+}
+
+body.dark-mode .sidebar-nav a.active,
+body.dark-mode .sidebar-nav a:hover {
+    background: #203d2d;
+    color: #9ce8bc;
+}
+
+/* Account dropdown */
+.account-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    padding: 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.14);
+    z-index: 100;
+}
+
+.account-menu.show {
+    display: block;
+}
+
+.account-menu-heading {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 7px;
+}
+
+.account-menu-heading strong,
+.account-menu-heading span {
+    display: block;
+}
+
+.account-menu-heading span {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.account-menu button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    text-align: left;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+}
+
+.account-menu button:hover {
+    background: var(--background);
+}
+
+/* Budget progress */
+.budget-progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 12px;
+}
+
+.budget-progress {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+
+/* Analytics */
+.chart-container {
+    min-height: 180px;
+    padding: 15px 0;
+}
+
+.chart-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 55px 10px;
+}
+
+.bar-chart-list {
+    display: grid;
+    gap: 20px;
+}
+
+.bar-chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.bar-track {
+    height: 11px;
+    border-radius: 20px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.pie-chart-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+.pie-chart {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.pie-chart-center {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+.pie-chart-center strong {
+    font-size: 15px;
+}
+
+.pie-chart-center span {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.chart-legend {
+    display: grid;
+    gap: 12px;
+    min-width: 160px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+}
+
+.legend-item strong {
+    margin-left: auto;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Settings */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.settings-panel {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.settings-panel h3 {
+    margin-bottom: 9px;
+}
+
+.settings-panel p,
+.settings-panel span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.settings-note {
+    margin-top: 20px;
+    padding: 17px;
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Buttons */
+.danger-button {
+    padding: 11px 15px;
+    background: #fff0f0;
+    color: #d94343;
+    border: 1px solid #ffd5d5;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+body.dark-mode .danger-button {
+    background: #482727;
+    color: #ff9999;
+    border-color: #663737;
+}
+
+.transaction-subtitle {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Modals */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,.55);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    width: min(420px, 100%);
+    padding: 27px;
+    border-radius: 17px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.modal-box h3 {
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.modal-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary-light, #e7f7ef);
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Toast */
+.app-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 2000;
+    background: #183b2a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .25s;
+}
+
+.app-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Logout screen */
+.logout-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: var(--background);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.logout-screen.show {
+    display: flex;
+}
+
+.logout-box {
+    width: min(400px, 100%);
+    text-align: center;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    color: var(--text);
+}
+
+.logout-logo {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 15px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logout-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 22px;
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 1500;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 270px;
+        transform: translateX(-110%);
+        transition: transform .25s;
+        overflow-y: auto;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .pie-chart-layout {
+        gap: 20px;
+    }
+
+    .pie-chart {
+        width: 185px;
+        height: 185px;
+    }
+}
