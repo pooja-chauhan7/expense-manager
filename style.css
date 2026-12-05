@@ -1772,3 +1772,318 @@ body.dark-mode .pie-chart-center {
         transition-duration: .01ms !important;
     }
 }
+
+/* ==========================================
+   28. FINANCEFLOW - FINAL UI POLISH
+========================================== */
+
+/* Better overall rendering */
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.main-content {
+    width: calc(100% - var(--sidebar-width));
+}
+
+.page-section {
+    animation: sectionFadeIn .35s ease both;
+}
+
+@keyframes sectionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sidebar refinement */
+
+.sidebar {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.brand {
+    white-space: nowrap;
+}
+
+.sidebar-nav a {
+    min-height: 43px;
+}
+
+.sidebar-nav a.active {
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+/* Better card interactions */
+
+.summary-card,
+.budget-card,
+.transaction-form,
+.analytics-card,
+.portfolio-card,
+.settings-panel {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.budget-card:hover,
+.transaction-form:hover,
+.analytics-card:hover,
+.settings-panel:hover {
+    border-color: rgba(21, 155, 104, .25);
+}
+
+/* Button polish */
+
+.primary-link,
+.primary-button,
+.secondary-button,
+.outline-link,
+.danger-button,
+.theme-toggle,
+.mobile-menu {
+    transition: all .2s ease;
+}
+
+.primary-button:active,
+.primary-link:active,
+.secondary-button:active {
+    transform: scale(.98);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Improved form controls */
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.filter-card input,
+.filter-card select,
+.small-select,
+#budget-input {
+    min-height: 43px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.search-box input::placeholder {
+    color: var(--muted);
+    opacity: .75;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover,
+.filter-card input:hover,
+.filter-card select:hover {
+    border-color: rgba(21, 155, 104, .45);
+}
+
+/* Table refinement */
+
+.table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--background);
+}
+
+.table-wrapper th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.action-buttons button:active {
+    transform: scale(.94);
+}
+
+/* Analytics refinement */
+
+.bar-fill {
+    min-width: 0;
+}
+
+.pie-chart {
+    flex-shrink: 0;
+}
+
+/* Portfolio refinement */
+
+.portfolio-hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.portfolio-hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -75px;
+    top: -100px;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .07);
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-content {
+    flex: 1;
+}
+
+.project-link {
+    width: fit-content;
+}
+
+/* Modal refinement */
+
+.modal-overlay {
+    overflow-y: auto;
+}
+
+.modal-box {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+/* Dark mode refinements */
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea,
+body.dark-mode .filter-card input,
+body.dark-mode .filter-card select,
+body.dark-mode .small-select,
+body.dark-mode #budget-input,
+body.dark-mode .search-box {
+    background: #142019;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark-mode .table-wrapper tbody tr:hover {
+    background: #20372a;
+}
+
+body.dark-mode .action-buttons button {
+    background: var(--surface);
+    color: var(--text);
+}
+
+body.dark-mode .action-buttons button:hover {
+    background: var(--primary-light);
+}
+
+body.dark-mode .danger-button:hover {
+    background: #5a3030;
+}
+
+body.dark-mode .insight-card {
+    background: linear-gradient(110deg, #192e23, #1d3025);
+}
+
+/* Tablet and mobile refinements */
+
+@media (max-width: 1150px) {
+    .main-content {
+        width: calc(100% - var(--sidebar-width));
+    }
+}
+
+@media (max-width: 750px) {
+    .main-content {
+        width: 100%;
+    }
+
+    .sidebar {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .topbar {
+        position: relative;
+    }
+
+    .welcome-section .primary-button,
+    .welcome-section .primary-link {
+        width: 100%;
+    }
+
+    .portfolio-hero::after {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        gap: 9px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 9px;
+    }
+
+    .welcome-section {
+        gap: 15px;
+    }
+
+    .budget-info {
+        align-items: flex-start;
+    }
+
+    .pie-chart {
+        width: 185px;
+        height: 185px;
+    }
+
+    .pie-chart-center {
+        width: 100px;
+        height: 100px;
+    }
+
+    .portfolio-hero {
+        gap: 20px;
+    }
+
+    .portfolio-actions > a {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Accessibility: keyboard focus */
+
+.sidebar-nav a:focus-visible,
+.action-buttons button:focus-visible,
+.theme-toggle:focus-visible,
+.account-menu button:focus-visible {
+    outline: 3px solid rgba(21, 155, 104, .35);
+    outline-offset: 3px;
+}
