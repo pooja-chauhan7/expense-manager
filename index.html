@@ -1,132 +1,263 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Manager</title>
+
+    <title>Expense Manager Pro</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>Expense Manager</h1>
-
-    <div class="form-group">
-        <label for="transection">Transaction</label>
-        <select id="transection">
-            <option value="Income">Income</option>
-            <option value="Expense">Expense</option>
-        </select>
-    </div>
-
-    <div class="form-group">
-        <input id="amount" type="number" placeholder="Enter amount">
-    </div>
-
-    <div class="form-group">
-        <label for="category">Category</label>
-        <select id="category"></select>
-    </div>
-
-    <div class="form-group">
-        <input id="date" type="date">
-    </div>
-
-    <button id="add-transection">
-        Add Transaction
-    </button>
-
-    <div class="filters">
-
-        <div>
-            <label for="filter-category">
-                Filter by Category
-            </label>
-
-            <select id="filter-category">
-                <option value="All">All</option>
-                <option value="Salary">Salary</option>
-                <option value="Freelance">Freelance</option>
-                <option value="Other">Other</option>
-                <option value="Food">Food</option>
-                <option value="Transport">Transport</option>
-                <option value="Fun">Fun</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="filter-month">
-                Filter by Month
-            </label>
-
-            <input type="month" id="filter-month">
-        </div>
-
-    </div>
-
-    <div id="chart">
-
-        <h2 id="chart-title">Income by Category</h2>
-
-        <div class="chart-row">
-            <span id="bar-label-1">Salary</span>
-
-            <div class="bar-container">
-                <div id="bar-1" class="bar">0</div>
+        <!-- HEADER -->
+        <header class="header">
+            <div>
+                <h1>Expense Manager</h1>
+                <p>Manage your money. Track your future.</p>
             </div>
-        </div>
 
-        <div class="chart-row">
-            <span id="bar-label-2">Freelance</span>
+            <button id="theme-toggle">🌙</button>
+        </header>
 
-            <div class="bar-container">
-                <div id="bar-2" class="bar">0</div>
+        <!-- SUMMARY CARDS -->
+        <section class="summary">
+
+            <div class="summary-card balance-card">
+                <span>Available Balance</span>
+                <h2 id="net-balance">₹0</h2>
+                <small>Your current balance</small>
             </div>
-        </div>
 
-        <div class="chart-row">
-            <span id="bar-label-3">Other</span>
-
-            <div class="bar-container">
-                <div id="bar-3" class="bar">0</div>
+            <div class="summary-card">
+                <span>Total Income</span>
+                <h2 id="total-income">₹0</h2>
+                <small>Money received</small>
             </div>
-        </div>
+
+            <div class="summary-card">
+                <span>Total Expenses</span>
+                <h2 id="total-expense">₹0</h2>
+                <small>Money spent</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Savings Rate</span>
+                <h2 id="savings-rate">0%</h2>
+                <small>Income saved</small>
+            </div>
+
+        </section>
+
+        <!-- BUDGET SECTION -->
+        <section class="budget-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Monthly Budget</h2>
+                    <p>Track your monthly spending limit.</p>
+                </div>
+
+                <button id="set-budget">Set Budget</button>
+            </div>
+
+            <div class="budget-info">
+                <span id="budget-spent">₹0 spent</span>
+                <span id="budget-limit">Budget: ₹0</span>
+            </div>
+
+            <div class="progress-container">
+                <div id="budget-progress"></div>
+            </div>
+
+            <p id="budget-message">Set your monthly budget to get started.</p>
+
+        </section>
+
+        <!-- ADD TRANSACTION -->
+        <section class="form-section">
+
+            <h2>Add New Transaction</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="transection">Transaction Type</label>
+
+                    <select id="transection">
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+
+                    <input type="date" id="date">
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+
+                    <select id="payment-method">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        maxlength="100"
+                    >
+                </div>
+
+            </div>
+
+            <button id="add-transection" class="primary-btn">
+                + Add Transaction
+            </button>
+
+            <button id="cancel-edit" class="secondary-btn hidden">
+                Cancel Edit
+            </button>
+
+        </section>
+
+        <!-- CHART SECTION -->
+        <section class="chart-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Category Analytics</h2>
+                    <p>Understand where your money goes.</p>
+                </div>
+
+                <select id="chart-type">
+                    <option value="Expense">Expenses</option>
+                    <option value="Income">Income</option>
+                </select>
+
+            </div>
+
+            <div id="chart"></div>
+
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="history-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Manage all your transactions.</p>
+                </div>
+
+                <button id="export-csv">
+                    ↓ Export CSV
+                </button>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="filter-grid">
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="🔍 Search transactions..."
+                >
+
+                <select id="filter-type">
+                    <option value="All">All Types</option>
+                    <option value="Income">Income</option>
+                    <option value="Expense">Expense</option>
+                </select>
+
+                <select id="filter-category">
+                    <option value="All">All Categories</option>
+                </select>
+
+                <input type="month" id="filter-month">
+
+                <select id="sort">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="high">Highest Amount</option>
+                    <option value="low">Lowest Amount</option>
+                </select>
+
+            </div>
+
+            <!-- TRANSACTIONS -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Payment</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="list"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="empty-state">
+                <h2>💸</h2>
+                <p>No transactions found.</p>
+                <small>Add your first transaction to get started.</small>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Expense Manager Pro © 2026 | Manage Smartly</p>
+        </footer>
 
     </div>
 
-    <div class="transection-list">
-
-        <h2>Transactions</h2>
-
-        <ul id="list"></ul>
-
-        <div id="summary">
-
-            <p>
-                Total Income:
-                <span id="total-income">0</span>
-            </p>
-
-            <p>
-                Total Expense:
-                <span id="total-expense">0</span>
-            </p>
-
-            <p>
-                Net Balance:
-                <span id="net-balance">0</span>
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script src="style.js"></script>
+    <script src="style.js"></script>
 
 </body>
+
 </html>

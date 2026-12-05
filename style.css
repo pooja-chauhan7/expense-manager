@@ -1,3 +1,8 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -5,154 +10,612 @@
 }
 
 body {
-    background-color: #f5f5f5;
     font-family: Arial, sans-serif;
+    background: #f5f8f6;
+    color: #26352d;
+    padding: 30px 15px;
+    transition: 0.3s;
 }
 
 .container {
-    width: 500px auto;
-    margin: 40px auto;
-    padding: 25px;
-    background-color: rgb(236, 236, 238);
-    border-radius: 12px;
-    text-align: center;
+    max-width: 1150px;
+    margin: auto;
 }
 
-h1 {
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #198754;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.header p,
+.section-heading p {
+    color: #84918a;
+    font-size: 14px;
+}
+
+#theme-toggle {
+    background: #142d24;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. SUMMARY CARDS
+===================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
     margin-bottom: 25px;
 }
 
-h2 {
-    margin-bottom: 15px;
+.summary-card {
+    background: #ffffff;
+    padding: 23px;
+    border-radius: 14px;
+    border: 1px solid #e7eee9;
+    box-shadow: 0 4px 15px rgba(20, 45, 36, 0.04);
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20, 45, 36, 0.08);
+}
+
+.summary-card span {
+    color: #84918a;
+    font-size: 13px;
+}
+
+.summary-card h2 {
+    margin: 13px 0;
+    font-size: 25px;
+    color: #198754;
+    overflow-wrap: anywhere;
+}
+
+.summary-card small {
+    color: #9ba69f;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #142d24, #198754);
+    border: none;
+}
+
+.balance-card span,
+.balance-card h2,
+.balance-card small {
+    color: #ffffff;
+}
+
+
+/* =====================================
+   4. COMMON SECTIONS
+===================================== */
+
+.budget-section,
+.form-section,
+.chart-section,
+.history-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e7eee9;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(20, 45, 36, 0.04);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.form-section h2 {
+    font-size: 19px;
+    color: #198754;
+    margin-bottom: 6px;
+}
+
+
+/* =====================================
+   5. BUTTONS
+===================================== */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+#theme-toggle:hover {
+    background: #198754;
+}
+
+.primary-btn {
+    background: #198754;
+    color: white;
+    padding: 13px 22px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.primary-btn:hover {
+    background: #146c43;
+}
+
+.secondary-btn {
+    background: #e4f2e9;
+    color: #198754;
+    padding: 13px 18px;
+    margin-top: 18px;
+    margin-left: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   6. BUDGET SECTION
+===================================== */
+
+.budget-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #728078;
+    margin-bottom: 10px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background: #e8f0eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#budget-progress {
+    width: 0;
+    height: 100%;
+    background: #198754;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#budget-message {
+    margin-top: 12px;
+    color: #84918a;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   7. FORM SECTION
+===================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
 }
 
 .form-group {
-    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 label {
-    margin-right: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #526258;
 }
 
-#transection,
-#category {
-    padding: 10px;
-    border: 1px solid #1f12d4;
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce8df;
     border-radius: 8px;
+    background: #ffffff;
+    color: #26352d;
     outline: none;
+    min-width: 0;
+    transition: 0.2s;
 }
 
-#amount {
-    width: 250px;
-    padding: 10px;
-    border: 1px solid #db0a0a;
-    border-radius: 8px;
-    outline: none;
+input:focus,
+select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.10);
 }
 
-#date {
-    padding: 10px;
-    border: 1px solid #db0a0a;
-    border-radius: 8px;
-    outline: none;
-    cursor: pointer;
-}
 
-#add-transection {
-    padding: 10px 18px;
-    margin-bottom: 25px;
-    border: none;
-    border-radius: 8px;
-    background-color: #333;
-    color: white;
-    cursor: pointer;
-}
-
-#add-transection:hover {
-    opacity: 0.8;
-}
-
-.filters {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.filters select,
-.filters input {
-    margin-top: 8px;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #aaa;
-}
+/* =====================================
+   8. CHART SECTION
+===================================== */
 
 #chart {
-    margin-bottom: 30px;
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .chart-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 110px 1fr 100px;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
 }
 
-.chart-row > span {
-    width: 80px;
+.chart-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #405448;
+    overflow-wrap: anywhere;
 }
 
 .bar-container {
-    flex: 1;
-    height: 30px;
-    background-color: #ddd;
-    border-radius: 6px;
+    height: 15px;
+    background: #e8f0eb;
+    border-radius: 20px;
     overflow: hidden;
 }
 
 .bar {
     height: 100%;
-    width: 0%;
-    padding: 6px;
-    background-color: lightblue;
-    white-space: nowrap;
-    transition: width 0.3s ease;
+    width: 0;
+    background: linear-gradient(90deg, #198754, #43bd7c);
+    border-radius: 20px;
+    transition: width 0.4s;
 }
 
-#list {
-    list-style: none;
-    padding: 0;
+.chart-value {
+    font-size: 12px;
+    text-align: right;
+    color: #728078;
 }
 
-#list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.chart-empty {
+    text-align: center;
+    color: #84918a;
+    padding: 25px;
+}
+
+
+/* =====================================
+   9. FILTERS
+===================================== */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
     gap: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background-color: white;
+    margin-bottom: 20px;
 }
 
-#list li button {
+
+/* =====================================
+   10. TRANSACTION TABLE
+===================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th,
+td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eee9;
+    font-size: 13px;
+}
+
+th {
+    color: #64756a;
+    background: #f1f7f3;
+}
+
+td {
+    color: #526258;
+}
+
+.type-badge {
+    display: inline-block;
     padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-right: 7px;
+}
+
+.income-badge {
+    background: #ddf5e6;
+    color: #198754;
+}
+
+.expense-badge {
+    background: #ffe5e5;
+    color: #d63031;
+}
+
+.income-amount {
+    color: #198754;
+    font-weight: bold;
+}
+
+.expense-amount {
+    color: #d63031;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.action-buttons button {
+    padding: 7px 9px;
+    background: #e7f3eb;
+}
+
+.action-buttons .delete-btn {
+    background: #ffe7e7;
+}
+
+
+/* =====================================
+   11. EMPTY STATE
+===================================== */
+
+#empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #84918a;
+}
+
+#empty-state h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+#empty-state p {
+    margin-bottom: 7px;
+}
+
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #84918a;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   13. DARK MODE
+===================================== */
+
+body.dark {
+    background: #151e19;
+    color: #edf5ef;
+}
+
+.dark .summary-card:not(.balance-card),
+.dark .budget-section,
+.dark .form-section,
+.dark .chart-section,
+.dark .history-section {
+    background: #202d25;
+    border-color: #34483b;
+}
+
+.dark .balance-card {
+    background: linear-gradient(135deg, #142d24, #198754);
+}
+
+.dark .header h1,
+.dark .section-heading h2,
+.dark .form-section h2 {
+    color: #65d69a;
+}
+
+.dark .summary-card span,
+.dark .summary-card small,
+.dark .section-heading p,
+.dark label {
+    color: #b5c7ba;
+}
+
+.dark .summary-card h2 {
+    color: #65d69a;
+}
+
+.dark input,
+.dark select {
+    background: #29392e;
+    border-color: #405447;
+    color: #ffffff;
+}
+
+.dark input::placeholder {
+    color: #9ba99e;
+}
+
+.dark th {
+    background: #29392e;
+    color: #d9e7dc;
+}
+
+.dark td {
+    color: #d9e7dc;
+    border-color: #405447;
+}
+
+.dark .bar-container {
+    background: #405447;
+}
+
+.dark .chart-value,
+.dark .chart-label {
+    color: #d9e7dc;
+}
+
+.dark .progress-container {
+    background: #405447;
+}
+
+.dark .secondary-btn {
+    background: #34483b;
+    color: #65d69a;
+}
+
+.dark .budget-info,
+.dark #budget-message {
+    color: #b5c7ba;
+}
+
+.dark .action-buttons button {
+    background: #34483b;
+}
+
+.dark .action-buttons .delete-btn {
+    background: #563333;
+}
+
+.dark .empty-state {
+    color: #b5c7ba;
+}
+
+.dark .income-badge {
+    background: #244c34;
+    color: #80e0a5;
+}
+
+.dark .expense-badge {
+    background: #543333;
+    color: #ffaaaa;
+}
+
+.dark .primary-btn {
+    background: #198754;
+}
+
+.dark .type-badge {
     border: none;
-    border-radius: 6px;
-    background-color: #333;
-    color: white;
-    cursor: pointer;
 }
 
-#summary {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: white;
-    border-radius: 10px;
+
+/* =====================================
+   14. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
-#summary p {
-    margin: 8px 0;
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .summary {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-card h2 {
+        font-size: 20px;
+    }
+
+    .form-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-section,
+    .form-section,
+    .chart-section,
+    .history-section {
+        padding: 17px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .chart-row {
+        grid-template-columns: 75px 1fr 75px;
+        gap: 7px;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+
 }
