@@ -882,7 +882,7 @@ function setupAccountMenu() {
             <strong>Pooja Chauhan</strong>
             <span>Personal Account</span>
         </div>
-        <button type="button" data-account-action="profile">My Portfolio</button>
+      
         <button type="button" data-account-action="settings">Settings</button>
         <button type="button" data-account-action="logout">Log Out</button>
     `;
