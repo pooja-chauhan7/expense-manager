@@ -6,255 +6,964 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Expense Manager Pro</title>
+    <meta name="description" content="FinanceFlow - Personal Finance Manager to track income, expenses, savings and budgets.">
+
+    <title>FinanceFlow | Personal Finance Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="app-layout">
 
-        <!-- HEADER -->
-        <header class="header">
-            <div>
-                <h1>Expense Manager</h1>
-                <p>Manage your money. Track your future.</p>
-            </div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
 
-            <button id="theme-toggle">🌙</button>
-        </header>
-
-        <!-- SUMMARY CARDS -->
-        <section class="summary">
-
-            <div class="summary-card balance-card">
-                <span>Available Balance</span>
-                <h2 id="net-balance">₹0</h2>
-                <small>Your current balance</small>
-            </div>
-
-            <div class="summary-card">
-                <span>Total Income</span>
-                <h2 id="total-income">₹0</h2>
-                <small>Money received</small>
-            </div>
-
-            <div class="summary-card">
-                <span>Total Expenses</span>
-                <h2 id="total-expense">₹0</h2>
-                <small>Money spent</small>
-            </div>
-
-            <div class="summary-card">
-                <span>Savings Rate</span>
-                <h2 id="savings-rate">0%</h2>
-                <small>Income saved</small>
-            </div>
-
-        </section>
-
-        <!-- BUDGET SECTION -->
-        <section class="budget-section">
-
-            <div class="section-heading">
+            <div class="brand">
+                <div class="brand-icon">F</div>
                 <div>
-                    <h2>Monthly Budget</h2>
-                    <p>Track your monthly spending limit.</p>
+                    <h2>FinanceFlow</h2>
+                    <span>PERSONAL FINANCE</span>
                 </div>
-
-                <button id="set-budget">Set Budget</button>
             </div>
 
-            <div class="budget-info">
-                <span id="budget-spent">₹0 spent</span>
-                <span id="budget-limit">Budget: ₹0</span>
-            </div>
+            <div class="sidebar-label">MENU</div>
 
-            <div class="progress-container">
-                <div id="budget-progress"></div>
-            </div>
+            <nav class="sidebar-nav">
 
-            <p id="budget-message">Set your monthly budget to get started.</p>
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
 
-        </section>
+                <a href="#transactions" class="nav-link" data-page="transactions">
+                    <span>⇄</span> Transactions
+                </a>
 
-        <!-- ADD TRANSACTION -->
-        <section class="form-section">
+                <a href="#analytics" class="nav-link" data-page="analytics">
+                    <span>▥</span> Analytics
+                </a>
 
-            <h2>Add New Transaction</h2>
+                <a href="#budget" class="nav-link" data-page="budget">
+                    <span>◎</span> Budget
+                </a>
 
-            <div class="form-grid">
+                <a href="#portfolio" class="nav-link" data-page="portfolio">
+                    <span>♙</span> My Portfolio
+                </a>
 
-                <div class="form-group">
-                    <label for="transection">Transaction Type</label>
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <span>⚙</span> Settings
+                </a>
 
-                    <select id="transection">
-                        <option value="Income">Income</option>
-                        <option value="Expense">Expense</option>
-                    </select>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <div class="help-icon">✦</div>
+                    <h3>Manage your money smarter</h3>
+                    <p>Track your progress and build better financial habits.</p>
                 </div>
 
-                <div class="form-group">
-                    <label for="amount">Amount (₹)</label>
-
-                    <input
-                        type="number"
-                        id="amount"
-                        placeholder="Enter amount"
-                        min="0.01"
-                        step="0.01"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="category">Category</label>
-
-                    <select id="category"></select>
-                </div>
-
-                <div class="form-group">
-                    <label for="date">Date</label>
-
-                    <input type="date" id="date">
-                </div>
-
-                <div class="form-group">
-                    <label for="payment-method">Payment Method</label>
-
-                    <select id="payment-method">
-                        <option value="Cash">Cash</option>
-                        <option value="UPI">UPI</option>
-                        <option value="Card">Card</option>
-                        <option value="Bank Transfer">Bank Transfer</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Description</label>
-
-                    <input
-                        type="text"
-                        id="description"
-                        placeholder="Enter description"
-                        maxlength="100"
-                    >
+                <div class="sidebar-profile">
+                    <div class="profile-avatar">P</div>
+                    <div>
+                        <strong>Pooja Chauhan</strong>
+                        <small>Personal Account</small>
+                    </div>
                 </div>
 
             </div>
 
-            <button id="add-transection" class="primary-btn">
-                + Add Transaction
-            </button>
+        </aside>
 
-            <button id="cancel-edit" class="secondary-btn hidden">
-                Cancel Edit
-            </button>
 
-        </section>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-        <!-- CHART SECTION -->
-        <section class="chart-section">
+            <!-- TOPBAR -->
+            <header class="topbar">
 
-            <div class="section-heading">
+                <div class="topbar-left">
 
-                <div>
-                    <h2>Category Analytics</h2>
-                    <p>Understand where your money goes.</p>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1 id="page-title">Dashboard</h1>
+                        <p id="page-subtitle">Welcome back! Here's your financial overview.</p>
+                    </div>
+
                 </div>
 
-                <select id="chart-type">
-                    <option value="Expense">Expenses</option>
-                    <option value="Income">Income</option>
-                </select>
+                <div class="topbar-right">
 
-            </div>
+                    <div class="today-date" id="today-date"></div>
 
-            <div id="chart"></div>
+                    <button id="theme-toggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+                        🌙
+                    </button>
 
-        </section>
-
-        <!-- TRANSACTION HISTORY -->
-        <section class="history-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Transaction History</h2>
-                    <p>Manage all your transactions.</p>
                 </div>
 
-                <button id="export-csv">
-                    ↓ Export CSV
-                </button>
+            </header>
 
-            </div>
 
-            <!-- SEARCH -->
-            <div class="filter-grid">
+            <!-- =====================================
+                 DASHBOARD PAGE
+            ====================================== -->
 
-                <input
-                    type="search"
-                    id="search"
-                    placeholder="🔍 Search transactions..."
-                >
+            <section class="page-section active" id="dashboard-page">
 
-                <select id="filter-type">
-                    <option value="All">All Types</option>
-                    <option value="Income">Income</option>
-                    <option value="Expense">Expense</option>
-                </select>
+                <!-- SUMMARY CARDS -->
+                <div class="summary">
 
-                <select id="filter-category">
-                    <option value="All">All Categories</option>
-                </select>
+                    <div class="summary-card balance-card">
+                        <div class="card-top">
+                            <span>Available Balance</span>
+                            <span class="card-icon">◈</span>
+                        </div>
 
-                <input type="month" id="filter-month">
+                        <h2 id="net-balance">₹0</h2>
+                        <small>Your current balance</small>
+                    </div>
 
-                <select id="sort">
-                    <option value="newest">Newest First</option>
-                    <option value="oldest">Oldest First</option>
-                    <option value="high">Highest Amount</option>
-                    <option value="low">Lowest Amount</option>
-                </select>
 
-            </div>
+                    <div class="summary-card">
+                        <div class="card-top">
+                            <span>Total Income</span>
+                            <span class="card-icon income-icon">↗</span>
+                        </div>
 
-            <!-- TRANSACTIONS -->
-            <div class="table-wrapper">
+                        <h2 id="total-income">₹0</h2>
+                        <small>Money received</small>
+                    </div>
 
-                <table>
 
-                    <thead>
-                        <tr>
-                            <th>Transaction</th>
-                            <th>Category</th>
-                            <th>Date</th>
-                            <th>Payment</th>
-                            <th>Amount</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                    <div class="summary-card">
+                        <div class="card-top">
+                            <span>Total Expenses</span>
+                            <span class="card-icon expense-icon">↘</span>
+                        </div>
 
-                    <tbody id="list"></tbody>
+                        <h2 id="total-expense">₹0</h2>
+                        <small>Money spent</small>
+                    </div>
 
-                </table>
 
-            </div>
+                    <div class="summary-card">
+                        <div class="card-top">
+                            <span>Savings Rate</span>
+                            <span class="card-icon savings-icon">%</span>
+                        </div>
 
-            <div id="empty-state">
-                <h2>💸</h2>
-                <p>No transactions found.</p>
-                <small>Add your first transaction to get started.</small>
-            </div>
+                        <h2 id="savings-rate">0%</h2>
+                        <small>Income saved</small>
+                    </div>
 
-        </section>
+                </div>
 
-        <footer>
-            <p>Expense Manager Pro © 2026 | Manage Smartly</p>
-        </footer>
+
+                <!-- DASHBOARD GRID -->
+                <div class="dashboard-grid">
+
+                    <!-- BUDGET OVERVIEW -->
+                    <section class="panel budget-section" id="budget">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h2>Monthly Budget</h2>
+                                <p>Track your monthly spending limit.</p>
+                            </div>
+
+                            <button id="set-budget" class="outline-btn">
+                                + Set Budget
+                            </button>
+
+                        </div>
+
+                        <div class="budget-info">
+                            <span id="budget-spent">₹0 spent</span>
+                            <span id="budget-limit">Budget: ₹0</span>
+                        </div>
+
+                        <div class="progress-container">
+                            <div id="budget-progress"></div>
+                        </div>
+
+                        <p id="budget-message">
+                            Set your monthly budget to get started.
+                        </p>
+
+                    </section>
+
+
+                    <!-- QUICK INSIGHTS -->
+                    <section class="panel insight-section">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Financial Overview</h2>
+                                <p>Your money at a glance.</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon">↗</div>
+                            <div>
+                                <strong>Income</strong>
+                                <p>Total money received</p>
+                            </div>
+                            <span class="insight-value" id="insight-income">₹0</span>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon expense-insight">↘</div>
+                            <div>
+                                <strong>Expenses</strong>
+                                <p>Total money spent</p>
+                            </div>
+                            <span class="insight-value" id="insight-expense">₹0</span>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon savings-insight">◎</div>
+                            <div>
+                                <strong>Net Savings</strong>
+                                <p>Income minus expenses</p>
+                            </div>
+                            <span class="insight-value" id="insight-savings">₹0</span>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- QUICK ADD TRANSACTION -->
+                <section class="panel form-section" id="add-transaction">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Add New Transaction</h2>
+                            <p>Record your income or expenses.</p>
+                        </div>
+
+                        <span class="section-tag">QUICK ENTRY</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="transection">Transaction Type</label>
+
+                            <select id="transection">
+                                <option value="Income">Income</option>
+                                <option value="Expense">Expense</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+
+                            <select id="category"></select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+
+                            <input type="date" id="date">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="payment-method">Payment Method</label>
+
+                            <select id="payment-method">
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Card">Card</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="Enter description"
+                                maxlength="100"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button id="add-transection" class="primary-btn">
+                            + Add Transaction
+                        </button>
+
+                        <button id="cancel-edit" class="secondary-btn hidden">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENT TRANSACTIONS -->
+                <section class="panel history-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Recent Transactions</h2>
+                            <p>Keep track of your latest activities.</p>
+                        </div>
+
+                        <button class="text-btn" data-goto="transactions">
+                            View All →
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="list"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="empty-state">
+                        <h2>💸</h2>
+                        <p>No transactions found.</p>
+                        <small>Add your first transaction to get started.</small>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 TRANSACTIONS PAGE
+            ====================================== -->
+
+            <section class="page-section" id="transactions-page">
+
+                <section class="panel history-section" id="transactions">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Transaction History</h2>
+                            <p>Search, filter and manage your transactions.</p>
+                        </div>
+
+                        <button id="export-csv" class="primary-btn">
+                            ↓ Export CSV
+                        </button>
+
+                    </div>
+
+
+                    <div class="filter-grid">
+
+                        <input
+                            type="search"
+                            id="search"
+                            placeholder="🔍 Search transactions..."
+                        >
+
+                        <select id="filter-type">
+                            <option value="All">All Types</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+
+                        <select id="filter-category">
+                            <option value="All">All Categories</option>
+                        </select>
+
+                        <input type="month" id="filter-month">
+
+                        <select id="sort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="high">Highest Amount</option>
+                            <option value="low">Lowest Amount</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="all-list"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="all-empty-state" class="empty-state">
+                        <h2>📊</h2>
+                        <p>No transactions found.</p>
+                        <small>Try changing your filters or add a transaction.</small>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 ANALYTICS PAGE
+            ====================================== -->
+
+            <section class="page-section" id="analytics-page">
+
+                <section class="panel chart-section" id="analytics">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Category Analytics</h2>
+                            <p>Understand where your money goes.</p>
+                        </div>
+
+                        <select id="chart-type">
+                            <option value="Expense">Expenses</option>
+                            <option value="Income">Income</option>
+                        </select>
+
+                    </div>
+
+                    <div id="chart"></div>
+
+                </section>
+
+                <section class="panel analytics-note">
+                    <h3>Smart Money Management</h3>
+                    <p>
+                        Review your category-wise income and expenses regularly
+                        to identify spending patterns and improve your savings.
+                    </p>
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 BUDGET PAGE
+            ====================================== -->
+
+            <section class="page-section" id="budget-page">
+
+                <section class="panel budget-page-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Budget Management</h2>
+                            <p>Stay within your monthly spending goals.</p>
+                        </div>
+                    </div>
+
+                    <div class="budget-info">
+                        <span id="budget-spent-page">₹0 spent</span>
+                        <span id="budget-limit-page">Budget: ₹0</span>
+                    </div>
+
+                    <div class="progress-container">
+                        <div id="budget-progress-page"></div>
+                    </div>
+
+                    <p id="budget-message-page">
+                        Set your monthly budget to get started.
+                    </p>
+
+                    <button id="set-budget-page" class="primary-btn">
+                        + Set Monthly Budget
+                    </button>
+
+                </section>
+
+                <section class="panel">
+                    <h2>Budget Tips</h2>
+
+                    <div class="tips-grid">
+
+                        <div class="tip-card">
+                            <span>01</span>
+                            <h3>Plan Ahead</h3>
+                            <p>Set a realistic spending limit at the beginning of each month.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span>02</span>
+                            <h3>Track Regularly</h3>
+                            <p>Record your transactions to understand your spending habits.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span>03</span>
+                            <h3>Save Consistently</h3>
+                            <p>Keep a portion of your income aside for future goals.</p>
+                        </div>
+
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 PORTFOLIO PAGE
+            ====================================== -->
+
+            <section class="page-section" id="portfolio-page">
+
+                <section class="portfolio-hero">
+
+                    <div class="portfolio-content">
+
+                        <span class="portfolio-tag">MY DEVELOPER PORTFOLIO</span>
+
+                        <h2>Hi, I'm <span>Pooja Chauhan</span></h2>
+
+                        <h3>MCA Student | Aspiring MERN Stack Developer</h3>
+
+                        <p>
+                            I enjoy building responsive websites and web applications
+                            using modern web technologies. I am passionate about
+                            learning, problem-solving and creating useful digital experiences.
+                        </p>
+
+                        <a href="https://github.com/pooja-chauhan7"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="portfolio-btn">
+                            Visit GitHub ↗
+                        </a>
+
+                    </div>
+
+                    <div class="portfolio-avatar">
+                        PC
+                    </div>
+
+                </section>
+
+
+                <!-- ABOUT -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>About Me</h2>
+                            <p>A little introduction.</p>
+                        </div>
+                    </div>
+
+                    <p class="about-text">
+                        I am an MCA student and aspiring web developer with an interest
+                        in full-stack development. I have worked on frontend and backend
+                        technologies and enjoy turning ideas into functional web projects.
+                        My goal is to grow as a developer by continuously improving my
+                        technical and problem-solving skills.
+                    </p>
+
+                </section>
+
+
+                <!-- SKILLS -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Technical Skills</h2>
+                            <p>Technologies I have learned and worked with.</p>
+                        </div>
+                    </div>
+
+                    <div class="skills-grid">
+
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>React.js</span>
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>MongoDB</span>
+                        <span>Mongoose</span>
+                        <span>Tailwind CSS</span>
+                        <span>Git & GitHub</span>
+                        <span>REST APIs</span>
+                        <span>Cloudinary</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDUCATION -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Education</h2>
+                            <p>My academic background.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <h3>Master of Computer Applications (MCA)</h3>
+                                <p>Kurukshetra University</p>
+                                <small>Currently Pursuing</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <h3>Bachelor of Computer Applications (BCA)</h3>
+                                <p>Shri Aatmanand Jain Institute of Management & Technology</p>
+                                <small>Completed</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EXPERIENCE -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Experience & Training</h2>
+                            <p>My practical learning journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">💻</div>
+                        <div>
+                            <h3>Full Stack Development Intern</h3>
+                            <h4>Cyber Core Technology, Mohali</h4>
+                            <small>July 2025 – August 2025</small>
+                            <p>
+                                Worked on a React-based Bird Knowledge application
+                                and gained practical exposure to full-stack development.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">🚀</div>
+                        <div>
+                            <h3>MERN Stack Development Training</h3>
+                            <h4>DevEx Hub Technology</h4>
+                            <p>
+                                Learning frontend and backend development with
+                                JavaScript, React, Node.js, Express and MongoDB.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- PROJECTS -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Featured Projects</h2>
+                            <p>Some projects from my development journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="projects-grid">
+
+                        <article class="project-card">
+                            <div class="project-icon">🛍️</div>
+                            <h3>Glow Cart</h3>
+                            <p>
+                                MERN-based beauty and skincare e-commerce application
+                                with shopping cart, wishlist and order management.
+                            </p>
+                            <div class="project-tech">React · Node.js · MongoDB</div>
+                            <a href="https://glow-cart-frontend.onrender.com"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View Project ↗
+                            </a>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-icon">🐦</div>
+                            <h3>Bird Knowledge App</h3>
+                            <p>
+                                A learning application built to explore bird-related
+                                information using modern web technologies.
+                            </p>
+                            <div class="project-tech">React · Node.js</div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-icon">🐶</div>
+                            <h3>Pawsome Dogs</h3>
+                            <p>
+                                A dog-focused web project created to practice
+                                frontend development and responsive design.
+                            </p>
+                            <div class="project-tech">HTML · CSS · JavaScript</div>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CERTIFICATES -->
+                <section class="panel portfolio-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Certificates</h2>
+                            <p>Courses and certifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="certificate-list">
+
+                        <div class="certificate-item">
+                            <span>🏅</span>
+                            <div>
+                                <strong>Samsung Innovation Campus</strong>
+                                <small>Certificate of Completion</small>
+                            </div>
+                        </div>
+
+                        <div class="certificate-item">
+                            <span>🏅</span>
+                            <div>
+                                <strong>Cyber Core Technology</strong>
+                                <small>Full Stack Development Internship</small>
+                            </div>
+                        </div>
+
+                        <div class="certificate-item">
+                            <span>🏅</span>
+                            <div>
+                                <strong>Talent Grow Global</strong>
+                                <small>Professional Training / Work</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTACT -->
+                <section class="panel portfolio-section contact-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Let's Connect</h2>
+                            <p>Feel free to explore my work and connect with me.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-links">
+
+                        <a href="mailto:poojachauhan96535@gmail.com">
+                            ✉ Email Me
+                        </a>
+
+                        <a href="https://github.com/pooja-chauhan7"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 SETTINGS PAGE
+            ====================================== -->
+
+            <section class="page-section" id="settings-page">
+
+                <section class="panel settings-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Application Settings</h2>
+                            <p>Manage your FinanceFlow preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Appearance</h3>
+                            <p>Switch between light and dark mode.</p>
+                        </div>
+
+                        <button id="settings-theme-toggle" class="outline-btn">
+                            Toggle Theme
+                        </button>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Export Financial Data</h3>
+                            <p>Download your transaction history as a CSV file.</p>
+                        </div>
+
+                        <button id="settings-export" class="outline-btn">
+                            ↓ Export CSV
+                        </button>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Privacy</h3>
+                            <p>Your transaction data is stored locally in this browser.</p>
+                        </div>
+
+                        <span class="privacy-badge">Local Storage</span>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                <p>FinanceFlow © 2026 | Manage your money. Build your future.</p>
+                <span>Made with care by Pooja Chauhan</span>
+            </footer>
+
+        </main>
 
     </div>
+
+
+    <!-- =====================================
+         CUSTOM MODAL
+    ====================================== -->
+
+    <div class="modal-overlay hidden" id="custom-modal">
+
+        <div class="modal-box">
+
+            <div class="modal-icon" id="modal-icon">!</div>
+
+            <h2 id="modal-title">Confirm Action</h2>
+
+            <p id="modal-message">Are you sure you want to continue?</p>
+
+            <div class="modal-input-wrapper hidden" id="modal-input-wrapper">
+                <label for="modal-input">Enter Amount (₹)</label>
+                <input
+                    type="number"
+                    id="modal-input"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter amount"
+                >
+            </div>
+
+            <div class="modal-actions">
+                <button id="modal-cancel" class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button id="modal-confirm" class="primary-btn">
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div id="toast-container" class="toast-container"></div>
+
+
+    <!-- OVERLAY FOR MOBILE SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
 
     <script src="style.js"></script>
 
