@@ -1071,10 +1071,6 @@ function setupSettings() {
    SIDEBAR NAVIGATION
 ========================================== */
 
-/* ==========================================
-   SIDEBAR NAVIGATION
-========================================== */
-
 function setupNavigation() {
 
     document.querySelectorAll(".sidebar-nav a").forEach(link => {
